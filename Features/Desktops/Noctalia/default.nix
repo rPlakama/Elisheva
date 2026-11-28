@@ -72,23 +72,23 @@ in
           pkgs.ddcutil
         ];
 
-        files =
-          {
-            ".config/niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
-            ".local/state/noctalia/noctalia-inhibit.fish" = {
-              source = ./noctalia-inhibit.fish;
-              executable = true;
-            };
-          }
-          // lib.optionalAttrs featureCall.hyprland.enable {
-            ".config/hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
+        files = {
+          ".config/niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
+          ".local/state/noctalia/noctalia-inhibit.fish" = {
+            source = ./noctalia-inhibit.fish;
+            executable = true;
           };
+        }
+        // lib.optionalAttrs featureCall.hyprland.enable {
+          ".config/hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
+        };
 
         programs.noctalia = {
           enable = true;
           systemd.enable = true;
           settings = {
             shell = {
+              auto_sync = true;
               launch_apps_as_systemd_services = true;
               corner_radius_scale = 0.25;
               font_family = fontFamily;
