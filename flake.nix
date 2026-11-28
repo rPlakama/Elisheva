@@ -48,6 +48,7 @@
     musika.url = "github:rPlakama/musika";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
     localrevisor.url = "github:rPlakama/localRevisor";
+    discord-phoenix.url = "path:/home/rplakama/Projects/discord-phoenix-mod/squashfs-root";
 
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
@@ -87,7 +88,9 @@
       };
     in
     {
-      packages.${system}.triforce = (import nixpkgs { inherit system; }).callPackage ./pkgs/triforce.nix { };
+      packages.${system}.triforce =
+        (import nixpkgs { inherit system; }).callPackage ./pkgs/triforce.nix
+          { };
 
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (
         hostname:

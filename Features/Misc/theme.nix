@@ -44,6 +44,19 @@
     };
   };
 
+  # Default XCursor fallback theme (used by libXcursor / XWayland apps)
+  cursorIndexTheme = ''
+    [Icon Theme]
+    Name=Default
+    Comment=Default Cursor Theme
+    Inherits=${cursorTheme}
+  '';
+
+  xresources = ''
+    Xcursor.theme: ${cursorTheme}
+    Xcursor.size: ${toString cursorSize}
+  '';
+
   # dconf keyfile --
   dconfKeyfile = pkgs.writeText "dconf-theming" ''
     [org/gnome/desktop/interface]
@@ -107,11 +120,18 @@ in {
         papirus-icon-theme
       ];
 
-      environment.sessionVariables.GTK_ICON_THEME_NAME = iconTheme;
+      environment.sessionVariables = {
+        GTK_ICON_THEME_NAME = iconTheme;
+        XCURSOR_THEME = cursorTheme;
+        XCURSOR_SIZE = toString cursorSize;
+      };
 
       files = {
         ".config/gtk-3.0/settings.ini".text = gtkSettings;
         ".config/gtk-4.0/settings.ini".text = gtkSettings;
+        ".icons/default/index.theme".text = cursorIndexTheme;
+        ".local/share/icons/default/index.theme".text = cursorIndexTheme;
+        ".Xresources".text = xresources;
       };
     };
   };

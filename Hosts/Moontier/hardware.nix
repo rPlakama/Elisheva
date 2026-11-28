@@ -69,6 +69,12 @@ let
       CPUWeight = 100;
       IOWeight = 100;
     };
+    forgejo = {
+      CPUWeight = 100;
+      IOWeight = 100;
+      MemoryHigh = "384M";
+      MemoryMax = "512M";
+    };
 
     # Background / batch services
     qbittorrent = {
@@ -223,6 +229,9 @@ in
       syncthing.environment = {
         GOMAXPROCS = "2";
         GOMEMLIMIT = "384MiB";
+      };
+      forgejo.environment = {
+        GOMEMLIMIT = "320MiB";
       };
     }
   ];

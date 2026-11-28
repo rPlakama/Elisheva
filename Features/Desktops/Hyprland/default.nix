@@ -65,6 +65,7 @@ in
         wl-clipboard
         nautilus
         wl-mirror
+        xrdb
       ];
 
       files = {

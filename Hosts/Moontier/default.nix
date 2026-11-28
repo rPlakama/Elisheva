@@ -98,6 +98,7 @@
       enable = true;
       port = 3001; # Avoid colliding with qui on port 3000
     };
+    forgejo.enable = true;
     localrevisor.enable = true;
 
     bots = {

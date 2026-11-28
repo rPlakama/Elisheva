@@ -51,6 +51,13 @@
     syncthing.enable = true;
     # ia-tools.enable = true;
     art-toolchain.enable = true;
+
+    hyprland = {
+      enable = true;
+      noctalia.enabled = true;
+      output.vrr.enable = false;
+    };
+
     niri = {
       enable = true;
       noctalia.enabled = true;
