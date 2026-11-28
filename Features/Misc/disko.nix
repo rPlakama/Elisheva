@@ -2,6 +2,7 @@
   config,
   lib,
   inputs,
+  pkgs,
   ...
 }:
 let
@@ -15,6 +16,7 @@ let
     genAttrs
     count
     id
+    escapeShellArg
     ;
   inherit (lib.types)
     bool
@@ -272,6 +274,11 @@ in
               description = "Mountpoint of the secondary drive";
               example = "/data";
             };
+            secondaryOwner = mkOption {
+              type = nullOr str;
+              default = if config.core.user != "" then config.core.user else null;
+              description = "User (and login group) that owns the secondary drive mountpoint (null keeps root:root)";
+            };
           };
         });
         default = null;
@@ -366,6 +373,18 @@ in
         (primaryDisk { rootContent = xfsRoot; })
         (mkIf cfg.dualDrive (secondaryDisk xfsSecondaryData))
       ];
+    })
+    (mkIf (validLayout && isNormal && cfg.dualDrive && cfg.mode.normal.secondaryOwner != null) {
+      systemd.services.disko-secondary-ownership = {
+        description = "Set ownership of secondary drive mountpoint (${cfg.mode.normal.secondaryMount})";
+        wantedBy = [ "multi-user.target" ];
+        unitConfig.RequiresMountsFor = [ cfg.mode.normal.secondaryMount ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${pkgs.coreutils}/bin/chown ${escapeShellArg "${cfg.mode.normal.secondaryOwner}:"} ${escapeShellArg cfg.mode.normal.secondaryMount}";
+        };
+      };
     })
   ]);
 }
