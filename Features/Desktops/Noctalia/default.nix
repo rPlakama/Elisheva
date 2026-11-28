@@ -29,7 +29,10 @@ in
   options.features.noctalia = {
     enable = mkOption {
       type = bool;
-      default = featureCall.niri.noctalia.enabled || featureCall.umbriel.enable; # Should subclass this, creates inflexibility --- since might use other Desktop shell later;
+      default =
+        featureCall.niri.noctalia.enabled
+        || featureCall.umbriel.enable
+        || featureCall.hyprland.noctalia.enabled; # Should subclass this, creates inflexibility --- since might use other Desktop shell later;
       description = "Enable Noctalia Desktop Shell.";
     };
   };
@@ -37,8 +40,8 @@ in
   config = mkIf featureCall.noctalia.enable {
     assertions = [
       {
-        assertion = featureCall.niri.enable;
-        message = "noctalia requires niri";
+        assertion = featureCall.niri.enable || featureCall.umbriel.enable || featureCall.hyprland.enable;
+        message = "noctalia requires niri, umbriel, or hyprland";
       }
     ];
 
@@ -52,6 +55,7 @@ in
 
     features = {
       niri.noctalia.import = ''include "noctaliaBinds.kdl"'';
+      hyprland.noctalia.import = ''require("noctaliaBinds")'';
       graphicalPkgs.foot.theme = [
         "include=/home/${user}/.config/foot/themes/noctalia"
       ];
@@ -68,13 +72,17 @@ in
           pkgs.ddcutil
         ];
 
-        files = {
-          ".config/niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
-          ".local/state/noctalia/noctalia-inhibit.fish" = {
-            source = ./noctalia-inhibit.fish;
-            executable = true;
+        files =
+          {
+            ".config/niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
+            ".local/state/noctalia/noctalia-inhibit.fish" = {
+              source = ./noctalia-inhibit.fish;
+              executable = true;
+            };
+          }
+          // lib.optionalAttrs featureCall.hyprland.enable {
+            ".config/hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
           };
-        };
 
         programs.noctalia = {
           enable = true;

@@ -26,6 +26,11 @@
   features = {
     neovim.enable = true;
 
+    hyprland = {
+      enable = true;
+      output.vrr.enable = true;
+      noctalia.enabled = true;
+    };
     niri = {
       enable = true;
       noctalia.enabled = true;

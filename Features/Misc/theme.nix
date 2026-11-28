@@ -62,7 +62,7 @@ in {
   options.features.theming = {
     enable = mkOption {
       type = bool;
-      default = featureCall.niri.enable;
+      default = featureCall.niri.enable || featureCall.hyprland.enable || featureCall.umbriel.enable;
       description = "Enable theme";
     };
 

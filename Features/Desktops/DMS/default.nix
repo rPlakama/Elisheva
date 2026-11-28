@@ -26,18 +26,27 @@ in
   options.features.dms-shell = {
     enable = mkOption {
       type = bool;
-      default = featureCall.niri.dms-shell.enabled;
+      default = featureCall.niri.dms-shell.enabled || featureCall.hyprland.dms-shell.enabled;
       description = "dms-shell module";
     };
   };
 
   config = mkIf featureCall.dms-shell.enable {
 
-    features.niri.dms-shell.import = ''
-      include "dmsBinds.kdl"
-    '';
+    features = {
+      niri.dms-shell.import = ''
+        include "dmsBinds.kdl"
+      '';
+      hyprland.dms-shell.import = ''require("dmsBinds")'';
+    };
 
-    hjem.users.${user}.xdg.config.files."niri/dmsBinds.kdl".source = ./dmsBinds.kdl;
+    hjem.users.${user}.xdg.config.files =
+      {
+        "niri/dmsBinds.kdl".source = ./dmsBinds.kdl;
+      }
+      // lib.optionalAttrs featureCall.hyprland.enable {
+        "hypr/dmsBinds.lua".source = ./dmsBinds.lua;
+      };
 
     programs.dms-shell = {
       enable = true;
