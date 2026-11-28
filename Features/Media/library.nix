@@ -100,7 +100,7 @@ in
         features = {
           mediaPermissions = {
             enable = true;
-            writableServices = [ "podman-suwayomi-server" ];
+            writableServices = [ "docker-suwayomi-server" ];
           };
           preservation.system.directories = [ suwayomiDataDir ];
           unifiedDNS.proxyServices.suwayomi = {
@@ -119,10 +119,11 @@ in
             environment = {
               TZ = config.time.timeZone;
               FLARESOLVERR_ENABLED = "true";
-              FLARESOLVERR_URL = "http://host.containers.internal:${toString config.services.flaresolverr.port}";
+              FLARESOLVERR_URL = "http://host.docker.internal:${toString config.services.flaresolverr.port}";
             };
             devices = [ "/dev/dri:/dev/dri" ];
             extraOptions = [
+              "--add-host=host.docker.internal:host-gateway"
               "--group-add"
               (toString config.ids.gids.video)
               "--group-add"

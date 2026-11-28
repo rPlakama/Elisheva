@@ -19,7 +19,7 @@ in
     features = {
       mediaPermissions = {
         enable = true;
-        writableServices = [ "podman-unmanic" ];
+        writableServices = [ "docker-unmanic" ];
       };
       preservation.system.directories = [ dataDir ];
       unifiedDNS.proxyServices.unmanic = {

@@ -52,16 +52,6 @@
     Compress = true;
   };
 
-  services.postgresql.settings = {
-    shared_buffers = "128MB";
-    work_mem = "4MB";
-    maintenance_work_mem = "32MB";
-    effective_cache_size = "1GB";
-    max_connections = 30;
-    checkpoint_completion_target = 0.9;
-    wal_compression = "lz4";
-  };
-
   services.tailscale.useRoutingFeatures = "both";
 
   features = {
@@ -94,10 +84,6 @@
     jellyfin.enable = true;
     # unmanic.enable = true;
     navidrome.enable = true;
-    sure = {
-      enable = true;
-      port = 3001; # Avoid colliding with qui on port 3000
-    };
     forgejo.enable = true;
     localrevisor.enable = true;
 

@@ -11,40 +11,36 @@ let
 in
 {
   options.features.virtualization = {
-    enable = lib.mkEnableOption "Virtualization (libvirtd + Podman)";
+    enable = lib.mkEnableOption "Virtualization (libvirtd + Docker)";
 
     containers = lib.mkOption {
       type = lib.types.attrsOf lib.types.anything;
       default = { };
-      description = "OCI containers managed by Podman (schema matches virtualisation.oci-containers.containers); declaring any container enables Podman automatically";
+      description = "OCI containers managed by Docker (schema matches virtualisation.oci-containers.containers); declaring any container enables Docker automatically";
     };
   };
 
   config = lib.mkMerge [
     (lib.mkIf (featureCall.virtualization.enable || hasContainers) {
-      features.preservation.system.directories = [ "/var/lib/containers" ];
+      features.preservation.system.directories = [ "/var/lib/docker" ];
 
       environment.systemPackages = with pkgs; [
-        podman-compose
+        docker-compose
       ];
 
       users.users.${user} = {
         group = user;
-        extraGroups = [ "podman" ];
+        extraGroups = [ "docker" ];
       };
 
       virtualisation = {
-        containers.enable = true;
-
-        podman = {
+        docker = {
           enable = true;
-          dockerCompat = true;
           autoPrune.enable = true;
-          defaultNetwork.settings.dns_enabled = true;
         };
 
         oci-containers = {
-          backend = "podman";
+          backend = "docker";
           containers = featureCall.virtualization.containers;
         };
       };

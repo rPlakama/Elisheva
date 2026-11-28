@@ -65,10 +65,6 @@ let
       CPUWeight = 100;
       IOWeight = 100;
     };
-    sure-web = {
-      CPUWeight = 100;
-      IOWeight = 100;
-    };
     forgejo = {
       CPUWeight = 100;
       IOWeight = 100;
@@ -115,12 +111,7 @@ let
       Nice = 10;
       IOWeight = 50;
     };
-    sure-worker = {
-      CPUWeight = 40;
-      Nice = 10;
-      IOWeight = 25;
-    };
-    podman-suwayomi-server = {
+    docker-suwayomi-server = {
       CPUWeight = 50;
       Nice = 5;
       IOWeight = 50;

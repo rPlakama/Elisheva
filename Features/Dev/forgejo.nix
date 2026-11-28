@@ -17,7 +17,7 @@ in
     port = lib.mkOption {
       type = lib.types.port;
       default = 3002;
-      description = "Local HTTP port Forgejo listens on (3000=qui, 3001=sure)";
+      description = "Local HTTP port Forgejo listens on (3000=qui)";
     };
 
     subdomain = lib.mkOption {
