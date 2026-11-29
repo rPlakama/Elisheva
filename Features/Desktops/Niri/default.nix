@@ -70,8 +70,9 @@ in
         xwayland-satellite
         libnotify
         wl-clipboard
-        nautilus
         wl-mirror
+        inputs.luciole.packages.${pkgs.system}.default
+
       ];
 
       files.".config/niri/config.kdl".text =

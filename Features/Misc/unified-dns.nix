@@ -5,66 +5,66 @@
 }:
 let
   featureCall = config.features;
+  piholeCfg = config.services.pihole-ftl;
   domain = config.core.domain;
   currentIP = config.core.ip;
 
   portOf = svc: if builtins.isInt svc then svc else svc.port;
 
-  rewrite = domain: answer: {
-    inherit domain answer;
-    enabled = true;
-  };
-
-  mkDnsRewrites =
-    answer:
-    lib.mapAttrsToList (
-      name: _: rewrite "${name}.${domain}" answer
-    ) featureCall.unifiedDNS.proxyServices;
+  mkDnsRecords =
+    ip: lib.mapAttrsToList (name: _: "${ip} ${name}.${domain}") featureCall.unifiedDNS.proxyServices;
 
   blocklists = [
+    # Core ads, trackers & telemetry
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt";
+      description = "HaGeZi Multi PRO - ads, trackers, telemetry, malware";
+    }
     {
       url = "https://big.oisd.nl/";
-      description = "OISD Full - ads, trackers, malware";
+      description = "OISD Big - low-false-positive ads, trackers, malware";
     }
     {
-      url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
-      description = "StevenBlack Unified hosts - ads, malware";
+      url = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt";
+      description = "AdGuard DNS filter (official ABP)";
     }
     {
-      url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling/hosts";
-      description = "StevenBlack Gambling - betting & gambling sites";
+      url = "https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt";
+      description = "Frogeye First-party trackers";
+    }
+
+    # Threat intelligence, malware, phishing & scams
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt";
+      description = "HaGeZi Threat Intelligence Feeds - malware, phishing, C2";
     }
     {
-      url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling/hosts";
-      description = "StevenBlack Fakenews + Gambling - fake news & betting";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt";
+      description = "HaGeZi Fake - scams, traps, fraudulent sites";
     }
     {
-      url = "https://adaway.org/hosts.txt";
-      description = "AdAway - mobile ads";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt";
+      description = "HaGeZi Pop-Up Ads - aggressive & malicious pop-ups";
     }
     {
-      url = "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=0&mimetype=plaintext";
-      description = "Peter Lowe's Adservers";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt";
+      description = "HaGeZi Most Abused TLDs (Pi-hole safe)";
     }
     {
-      url = "https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt";
-      description = "AnudeepND Adservers";
+      url = "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-domains-online.txt";
+      description = "URLhaus Online Malicious Domains";
     }
     {
-      url = "https://v.firebog.net/hosts/AdguardDNS.txt";
-      description = "AdGuard DNS filter";
+      url = "https://malware-filter.gitlab.io/malware-filter/phishing-filter-domains.txt";
+      description = "Phishing Domains Blocklist (OpenPhish/PhishTank)";
     }
     {
-      url = "https://v.firebog.net/hosts/Easylist.txt";
-      description = "EasyList - ads";
+      url = "https://phishing.army/download/phishing_army_blocklist_extended.txt";
+      description = "Phishing Army Extended";
     }
     {
-      url = "https://v.firebog.net/hosts/Easyprivacy.txt";
-      description = "EasyPrivacy - trackers";
-    }
-    {
-      url = "https://v.firebog.net/hosts/Prigent-Ads.txt";
-      description = "Prigent Ads";
+      url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt";
+      description = "DandelionSprout Anti-Malware";
     }
     {
       url = "https://v.firebog.net/hosts/Prigent-Malware.txt";
@@ -75,46 +75,54 @@ let
       description = "Prigent Cryptojacking";
     }
     {
-      url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt";
-      description = "DandelionSprout Anti-Malware";
-    }
-    {
-      url = "https://urlhaus.abuse.ch/downloads/hostfile/";
-      description = "URLhaus Malware domains";
-    }
-    {
-      url = "https://phishing.army/download/phishing_army_blocklist_extended.txt";
-      description = "Phishing Army Extended";
-    }
-    {
-      url = "https://raw.githubusercontent.com/Spam404/lists/master/main-blacklist.txt";
-      description = "Spam404 blacklist";
-    }
-    {
       url = "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt";
-      description = "KADhosts - ad/telemetry/spam";
+      description = "KADhosts - fraud, ad/telemetry/spam";
+    }
+
+    # Gambling & disinformation
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt";
+      description = "HaGeZi Gambling - betting & casino sites";
     }
     {
-      url = "https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Spam/hosts";
-      description = "FadeMind Spam";
+      url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling/hosts";
+      description = "StevenBlack Unified + Fakenews + Gambling";
+    }
+
+    # Native OS & device telemetry
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.winoffice.txt";
+      description = "HaGeZi Native - Windows & Office telemetry";
     }
     {
-      url = "https://raw.githubusercontent.com/matomo-org/referrer-spam-blacklist/master/spammers.txt";
-      description = "Matomo Referrer Spam";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt";
+      description = "HaGeZi Native - Apple telemetry";
     }
     {
-      url = "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt";
-      description = "WindowsSpyBlocker telemetry";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt";
+      description = "HaGeZi Native - Samsung telemetry";
     }
     {
-      url = "https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt";
-      description = "Frogeye First-party trackers";
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt";
+      description = "HaGeZi Native - Amazon telemetry";
+    }
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt";
+      description = "HaGeZi Native - Xiaomi telemetry";
+    }
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt";
+      description = "HaGeZi Native - LG webOS telemetry";
+    }
+    {
+      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt";
+      description = "HaGeZi Native - TikTok telemetry";
     }
   ];
 in
 {
   options.features.unifiedDNS = {
-    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (AdGuard Home + Nginx)";
+    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (Pi-hole + Nginx)";
 
     email = lib.mkOption {
       type = lib.types.str;
@@ -147,13 +155,13 @@ in
         ]
       );
       default = { };
-      description = "Services to be proxied by Nginx and registered in AdGuard Home (a port or an attrset with port/icon/description)";
+      description = "Services to be proxied by Nginx and registered in Pi-hole (a port or an attrset with port/icon/description)";
     };
 
     gateway = lib.mkOption {
       type = lib.types.str;
       default = "";
-      description = "LAN gateway/router IP for the gateway DNS rewrite";
+      description = "LAN gateway/router IP for the gateway DNS record";
     };
 
     tailscaleIP = lib.mkOption {
@@ -202,11 +210,9 @@ in
     networking.firewall = {
       trustedInterfaces = [ "tailscale0" ];
       allowedTCPPorts = [
-        53
         80
         443
       ];
-      allowedUDPPorts = [ 53 ];
     };
 
     services = {
@@ -215,47 +221,82 @@ in
         MulticastDNS = lib.mkDefault (if config.core.headless then "no" else "yes");
       };
 
-      adguardhome = {
+      pihole-ftl = {
         enable = true;
-        mutableSettings = false;
-        openFirewall = true;
-        settings = {
-          http = {
-            address = "0.0.0.0:8081";
-            session_ttl = "12h";
-          };
-          dns = {
-            bind_hosts = [ "0.0.0.0" ];
-            port = 53;
-            upstream_dns = [
-              "94.140.14.14"
-              "1.1.1.1"
-            ];
-            bootstrap_dns = [
-              "94.140.14.14"
-              "1.1.1.1"
-            ];
-          };
-          filtering = {
-            filtering_enabled = true;
-            rewrites_enabled = true;
-            rewrites = [
-              (rewrite "gateway" featureCall.unifiedDNS.gateway)
-              (rewrite "adguard" currentIP)
-              (rewrite domain currentIP)
-              (rewrite domain featureCall.unifiedDNS.tailscaleIP)
-            ]
-            ++ (mkDnsRewrites currentIP)
-            ++ (mkDnsRewrites featureCall.unifiedDNS.tailscaleIP);
-          };
-          filters = lib.imap1 (id: list: {
-            inherit id;
-            inherit (list) url;
-            name = list.description;
-            enabled = true;
-          }) blocklists;
-          dhcp.enabled = false;
+        openFirewallDNS = true;
+        openFirewallWebserver = true;
+        queryLogDeleter = {
+          enable = true;
+          age = 30;
         };
+        lists = blocklists;
+        settings = {
+          dhcp.active = false;
+          dns = {
+            cnameRecords = [ ];
+            domain = domain;
+            domainNeeded = true;
+            bogusPriv = true;
+            listeningMode = "ALL";
+            expandHosts = true;
+            CNAMEdeepInspect = true;
+            blockESNI = true;
+            blocking = {
+              active = true;
+              mode = "NULL";
+              edns = "TEXT";
+            };
+            specialDomains = {
+              mozillaCanary = true;
+              iCloudPrivateRelay = true;
+              designatedResolver = true;
+            };
+            cache = {
+              size = 10000;
+              optimizer = 3600;
+            };
+            rateLimit = {
+              count = 3000;
+              interval = 60;
+            };
+            hosts = [
+              "${featureCall.unifiedDNS.gateway} gateway"
+              "${currentIP} pi-hole"
+              "${currentIP} ${domain}"
+              "${featureCall.unifiedDNS.tailscaleIP} ${domain}"
+            ]
+            ++ (mkDnsRecords currentIP)
+            ++ (mkDnsRecords featureCall.unifiedDNS.tailscaleIP);
+            upstreams = [
+              "1.1.1.1"
+              "1.0.0.1"
+              "9.9.9.9"
+              "149.112.112.112"
+            ];
+          };
+          database = {
+            maxDBdays = 30;
+            DBinterval = 60;
+            useWAL = true;
+          };
+          ntp = {
+            ipv4.active = false;
+            ipv6.active = false;
+            sync.active = false;
+          };
+          webserver = {
+            api = {
+              cli_pw = true;
+              pwhash = "";
+            };
+            session.timeout = 43200;
+          };
+        };
+      };
+
+      pihole-web = {
+        enable = true;
+        ports = [ 8081 ];
       };
 
       nginx = {
@@ -293,12 +334,64 @@ in
       };
     };
 
-    features.preservation.system.directories = [ "/var/lib/AdGuardHome" ];
+    features.preservation.system.directories = [ "/var/lib/pihole" ];
 
-    features.unifiedDNS.proxyServices.adguard = {
+    features.unifiedDNS.proxyServices.pi-hole = {
       port = 8081;
-      icon = "si-adguard";
+      icon = "si-pihole";
       description = "Network-wide DNS ad-blocker";
+    };
+
+    systemd.services.pihole-ftl-gravity = {
+      description = "Update Pi-hole FTL Gravity Blocklists";
+      after = [
+        "network-online.target"
+        "pihole-ftl.service"
+      ];
+      requires = [
+        "network-online.target"
+        "pihole-ftl.service"
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = piholeCfg.user;
+        Group = piholeCfg.group;
+        ExecStart = "${lib.getExe piholeCfg.piholePackage} -g";
+        Nice = 15;
+        IOSchedulingClass = "idle";
+        CPUWeight = 20;
+        IOWeight = 10;
+        NoNewPrivileges = true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        DevicePolicy = "closed";
+        ProtectSystem = "strict";
+        ProtectHome = "read-only";
+        ProtectControlGroups = true;
+        ProtectKernelModules = true;
+        ProtectKernelTunables = true;
+        ReadWritePaths = [
+          piholeCfg.configDirectory
+          piholeCfg.stateDirectory
+          piholeCfg.logDirectory
+        ];
+        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        MemoryDenyWriteExecute = true;
+        LockPersonality = true;
+      };
+    };
+
+    systemd.timers.pihole-ftl-gravity = {
+      description = "Daily Pi-hole FTL Gravity Update";
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "*-*-* 04:00:00";
+        RandomizedDelaySec = "30m";
+        Persistent = true;
+      };
     };
   };
 }

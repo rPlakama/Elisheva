@@ -127,6 +127,7 @@ in
                   "yazi"
                 ];
                 builtin_ids = [
+                  "luciole"
                   "foot"
                   "gtk3"
                   "gtk4"

@@ -26,7 +26,7 @@ let
 
   serviceTiers = {
     # Critical / latency-sensitive networking & DNS
-    adguardhome = {
+    pihole-ftl = {
       CPUWeight = 200;
       Nice = -5;
       IOWeight = 200;

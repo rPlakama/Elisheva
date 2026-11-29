@@ -28,6 +28,8 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     helium-browser.url = "github:schembriaiden/helium-browser-nix-flake";
     umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
+    luciole.url = "git+https://github.com/noctalia-dev/luciole";
+
     zapfast.url = "github:crmne/zapfast";
 
     hjem = {
