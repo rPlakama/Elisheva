@@ -1,5 +1,5 @@
 {
-  description = "Declarating... Imperative machines...";
+  description = "Declarating... Imperative hardware...";
 
   inputs = {
     noctalia = {
@@ -45,9 +45,9 @@
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     preservation.url = "github:nix-community/preservation";
 
-    ao3instance.url = "github:rPlakama/Ao3Instance";
-    twatch.url = "github:rPlakama/twatch";
-    musika.url = "github:rPlakama/musika";
+    ao3instance.url = "git+https://git.moontier.online/rPlakama/ao3instance";
+    twatch.url = "git+https://git.moontier.online/rPlakama/twatch";
+    musika.url = "git+https://git.moontier.online/rPlakama/musika";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
     localrevisor.url = "github:rPlakama/localRevisor";
     discord-phoenix.url = "path:/home/rplakama/Projects/discord-phoenix-mod/squashfs-root";

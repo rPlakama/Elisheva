@@ -5,124 +5,14 @@
 }:
 let
   featureCall = config.features;
-  piholeCfg = config.services.pihole-ftl;
   domain = config.core.domain;
   currentIP = config.core.ip;
 
   portOf = svc: if builtins.isInt svc then svc else svc.port;
-
-  mkDnsRecords =
-    ip: lib.mapAttrsToList (name: _: "${ip} ${name}.${domain}") featureCall.unifiedDNS.proxyServices;
-
-  blocklists = [
-    # Core ads, trackers & telemetry
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt";
-      description = "HaGeZi Multi PRO - ads, trackers, telemetry, malware";
-    }
-    {
-      url = "https://big.oisd.nl/";
-      description = "OISD Big - low-false-positive ads, trackers, malware";
-    }
-    {
-      url = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt";
-      description = "AdGuard DNS filter (official ABP)";
-    }
-    {
-      url = "https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt";
-      description = "Frogeye First-party trackers";
-    }
-
-    # Threat intelligence, malware, phishing & scams
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt";
-      description = "HaGeZi Threat Intelligence Feeds - malware, phishing, C2";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt";
-      description = "HaGeZi Fake - scams, traps, fraudulent sites";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt";
-      description = "HaGeZi Pop-Up Ads - aggressive & malicious pop-ups";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt";
-      description = "HaGeZi Most Abused TLDs (Pi-hole safe)";
-    }
-    {
-      url = "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-domains-online.txt";
-      description = "URLhaus Online Malicious Domains";
-    }
-    {
-      url = "https://malware-filter.gitlab.io/malware-filter/phishing-filter-domains.txt";
-      description = "Phishing Domains Blocklist (OpenPhish/PhishTank)";
-    }
-    {
-      url = "https://phishing.army/download/phishing_army_blocklist_extended.txt";
-      description = "Phishing Army Extended";
-    }
-    {
-      url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt";
-      description = "DandelionSprout Anti-Malware";
-    }
-    {
-      url = "https://v.firebog.net/hosts/Prigent-Malware.txt";
-      description = "Prigent Malware";
-    }
-    {
-      url = "https://v.firebog.net/hosts/Prigent-Crypto.txt";
-      description = "Prigent Cryptojacking";
-    }
-    {
-      url = "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt";
-      description = "KADhosts - fraud, ad/telemetry/spam";
-    }
-
-    # Gambling & disinformation
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt";
-      description = "HaGeZi Gambling - betting & casino sites";
-    }
-    {
-      url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling/hosts";
-      description = "StevenBlack Unified + Fakenews + Gambling";
-    }
-
-    # Native OS & device telemetry
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.winoffice.txt";
-      description = "HaGeZi Native - Windows & Office telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt";
-      description = "HaGeZi Native - Apple telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt";
-      description = "HaGeZi Native - Samsung telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt";
-      description = "HaGeZi Native - Amazon telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt";
-      description = "HaGeZi Native - Xiaomi telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt";
-      description = "HaGeZi Native - LG webOS telemetry";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt";
-      description = "HaGeZi Native - TikTok telemetry";
-    }
-  ];
 in
 {
   options.features.unifiedDNS = {
-    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (Pi-hole + Nginx)";
+    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (Blocky + Nginx)";
 
     email = lib.mkOption {
       type = lib.types.str;
@@ -155,7 +45,7 @@ in
         ]
       );
       default = { };
-      description = "Services to be proxied by Nginx and registered in Pi-hole (a port or an attrset with port/icon/description)";
+      description = "Services to be proxied by Nginx (a port or an attrset with port/icon/description)";
     };
 
     gateway = lib.mkOption {
@@ -210,9 +100,11 @@ in
     networking.firewall = {
       trustedInterfaces = [ "tailscale0" ];
       allowedTCPPorts = [
+        53
         80
         443
       ];
+      allowedUDPPorts = [ 53 ];
     };
 
     services = {
@@ -221,82 +113,98 @@ in
         MulticastDNS = lib.mkDefault (if config.core.headless then "no" else "yes");
       };
 
-      pihole-ftl = {
+      blocky = {
         enable = true;
-        openFirewallDNS = true;
-        openFirewallWebserver = true;
-        queryLogDeleter = {
-          enable = true;
-          age = 30;
-        };
-        lists = blocklists;
+        enableConfigCheck = true;
         settings = {
-          dhcp.active = false;
-          dns = {
-            cnameRecords = [ ];
-            domain = domain;
-            domainNeeded = true;
-            bogusPriv = true;
-            listeningMode = "ALL";
-            expandHosts = true;
-            CNAMEdeepInspect = true;
-            blockESNI = true;
-            blocking = {
-              active = true;
-              mode = "NULL";
-              edns = "TEXT";
-            };
-            specialDomains = {
-              mozillaCanary = true;
-              iCloudPrivateRelay = true;
-              designatedResolver = true;
-            };
-            cache = {
-              size = 10000;
-              optimizer = 3600;
-            };
-            rateLimit = {
-              count = 3000;
-              interval = 60;
-            };
-            hosts = [
-              "${featureCall.unifiedDNS.gateway} gateway"
-              "${currentIP} pi-hole"
-              "${currentIP} ${domain}"
-              "${featureCall.unifiedDNS.tailscaleIP} ${domain}"
-            ]
-            ++ (mkDnsRecords currentIP)
-            ++ (mkDnsRecords featureCall.unifiedDNS.tailscaleIP);
-            upstreams = [
+          ports = {
+            dns = 53;
+            http = "127.0.0.1:4000";
+          };
+
+          connectIPVersion = "v4";
+
+          bootstrapDns = [
+            "1.1.1.1"
+            "8.8.8.8"
+          ];
+
+          upstreams = {
+            init.strategy = "fast";
+            strategy = "parallel_best";
+            timeout = "2s";
+            groups.default = [
               "1.1.1.1"
-              "1.0.0.1"
-              "9.9.9.9"
-              "149.112.112.112"
+              "8.8.8.8"
             ];
           };
-          database = {
-            maxDBdays = 30;
-            DBinterval = 60;
-            useWAL = true;
-          };
-          ntp = {
-            ipv4.active = false;
-            ipv6.active = false;
-            sync.active = false;
-          };
-          webserver = {
-            api = {
-              cli_pw = true;
-              pwhash = "";
-            };
-            session.timeout = 43200;
-          };
-        };
-      };
 
-      pihole-web = {
-        enable = true;
-        ports = [ 8081 ];
+          caching = {
+            minTime = "5m";
+            maxTime = "24h";
+            maxItemsCount = 10000;
+            prefetching = true;
+            prefetchExpires = "2h";
+            prefetchThreshold = 3;
+            prefetchMaxItemsCount = 2000;
+            cacheTimeNegative = "1m";
+          };
+
+          customDNS = {
+            customTTL = "5m";
+            filterUnmappedTypes = true;
+            mapping = {
+              gateway = featureCall.unifiedDNS.gateway;
+              "${domain}" = "${currentIP},${featureCall.unifiedDNS.tailscaleIP}";
+            };
+          };
+
+          blocking = {
+            denylists = {
+              ads = [
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/fake.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/popupads.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.medium.txt"
+              ];
+              security = [
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.medium.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/spam-tlds.txt"
+              ];
+              telemetry = [
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.winoffice.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.apple.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.samsung.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.amazon.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.xiaomi.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.lgwebos.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.tiktok.txt"
+              ];
+            };
+            clientGroupsBlock.default = [
+              "ads"
+              "security"
+              "telemetry"
+            ];
+            blockType = "zeroIp";
+            blockTTL = "1m";
+            loading = {
+              refreshPeriod = "24h";
+              downloads = {
+                timeout = "60s";
+                attempts = 3;
+                cooldown = "5s";
+              };
+              concurrency = 4;
+              strategy = "fast";
+              maxErrorsPerSource = 5;
+            };
+          };
+
+          prometheus.enable = true;
+          queryLog.type = "none";
+          log.level = "warn";
+        };
       };
 
       nginx = {
@@ -331,66 +239,6 @@ in
         dnsResolver = "1.1.1.1:53";
         group = "nginx";
         webroot = null;
-      };
-    };
-
-    features.preservation.system.directories = [ "/var/lib/pihole" ];
-
-    features.unifiedDNS.proxyServices.pi-hole = {
-      port = 8081;
-      icon = "si-pihole";
-      description = "Network-wide DNS ad-blocker";
-    };
-
-    systemd.services.pihole-ftl-gravity = {
-      description = "Update Pi-hole FTL Gravity Blocklists";
-      after = [
-        "network-online.target"
-        "pihole-ftl.service"
-      ];
-      requires = [
-        "network-online.target"
-        "pihole-ftl.service"
-      ];
-      serviceConfig = {
-        Type = "oneshot";
-        User = piholeCfg.user;
-        Group = piholeCfg.group;
-        ExecStart = "${lib.getExe piholeCfg.piholePackage} -g";
-        Nice = 15;
-        IOSchedulingClass = "idle";
-        CPUWeight = 20;
-        IOWeight = 10;
-        NoNewPrivileges = true;
-        PrivateTmp = true;
-        PrivateDevices = true;
-        DevicePolicy = "closed";
-        ProtectSystem = "strict";
-        ProtectHome = "read-only";
-        ProtectControlGroups = true;
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ReadWritePaths = [
-          piholeCfg.configDirectory
-          piholeCfg.stateDirectory
-          piholeCfg.logDirectory
-        ];
-        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
-        RestrictNamespaces = true;
-        RestrictRealtime = true;
-        RestrictSUIDSGID = true;
-        MemoryDenyWriteExecute = true;
-        LockPersonality = true;
-      };
-    };
-
-    systemd.timers.pihole-ftl-gravity = {
-      description = "Daily Pi-hole FTL Gravity Update";
-      wantedBy = [ "timers.target" ];
-      timerConfig = {
-        OnCalendar = "*-*-* 04:00:00";
-        RandomizedDelaySec = "30m";
-        Persistent = true;
       };
     };
   };

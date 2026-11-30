@@ -26,12 +26,12 @@ let
 
   serviceTiers = {
     # Critical / latency-sensitive networking & DNS
-    pihole-ftl = {
+    blocky = {
       CPUWeight = 200;
       Nice = -5;
       IOWeight = 200;
-      MemoryHigh = "384M";
-      MemoryMax = "512M";
+      MemoryHigh = "256M";
+      MemoryMax = "384M";
     };
     nginx = {
       CPUWeight = 200;
@@ -217,6 +217,9 @@ in
       environment = dotnetWorkstationEnv;
     }))
     {
+      blocky.environment = {
+        GOMEMLIMIT = "224MiB";
+      };
       syncthing.environment = {
         GOMAXPROCS = "2";
         GOMEMLIMIT = "384MiB";

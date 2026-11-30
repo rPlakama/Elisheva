@@ -5,6 +5,8 @@
     ../../Features
   ];
 
+  services.tailscale.extraSetFlags = [ "--accept-dns=true" ];
+
   core = {
     user = "rplakama";
     gpu.amd = true;

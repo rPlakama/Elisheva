@@ -491,17 +491,17 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1795641672,
-        "narHash": "sha256-BkHUXbzMW7183ZzG9xc5sZybCkAc0mFlIgF7WyvepK4=",
-        "owner": "rPlakama",
-        "repo": "musika",
-        "rev": "92cddad379ff78f551e508105df3a44ae525070e",
-        "type": "github"
+        "lastModified": 1796000681,
+        "narHash": "sha256-iBqShDL3eIsRwyOCkyoY9HgbBuOu1qXHq/t11btRK+A=",
+        "ref": "refs/heads/master",
+        "rev": "de8b00159e9c52589f164755364c338305fe5ca5",
+        "revCount": 1036,
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/musika"
       },
       "original": {
-        "owner": "rPlakama",
-        "repo": "musika",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/musika"
       }
     },
     "nix-craftapps": {
