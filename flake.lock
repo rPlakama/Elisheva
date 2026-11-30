@@ -5,17 +5,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795639961,
-        "narHash": "sha256-NbwQSr2PMe8DxiMDHX3SxWjHXKpFzKQoQxWVw1F56YQ=",
-        "owner": "rPlakama",
-        "repo": "Ao3Instance",
-        "rev": "95ca816a14d03756b2835c048a20d847cd4ecd02",
-        "type": "github"
+        "lastModified": 1795951055,
+        "narHash": "sha256-gC9khqLWJ5yq9zCxeAgXFC06en99YW+AQhiYQh8qvew=",
+        "ref": "refs/heads/master",
+        "rev": "c5eb8895093d1d33bb2347d71bbb2f231d67944e",
+        "revCount": 88,
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/ao3instance"
       },
       "original": {
-        "owner": "rPlakama",
-        "repo": "Ao3Instance",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/ao3instance"
       }
     },
     "bun2nix": {
@@ -1084,17 +1084,17 @@
         "nixpkgs": "nixpkgs_12"
       },
       "locked": {
-        "lastModified": 1789846983,
-        "narHash": "sha256-+LyVw8oyEkV4uyhrx6xbe9PdDZCXYaKrPzzpdpZ6Ers=",
-        "owner": "rPlakama",
-        "repo": "twatch",
-        "rev": "fe4f70eea2c38a4a00fc73f7e0e217c16805c173",
-        "type": "github"
+        "lastModified": 1795958137,
+        "narHash": "sha256-KFeeqUlzTU+I8ForeWdQN3GfmbcpgTGH+PwaPvZTEeQ=",
+        "ref": "refs/heads/master",
+        "rev": "d2ac69f5f7458fcc6c80cf10a556d21c4b072a4b",
+        "revCount": 194,
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/twatch"
       },
       "original": {
-        "owner": "rPlakama",
-        "repo": "twatch",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.moontier.online/rPlakama/twatch"
       }
     },
     "umbriel": {

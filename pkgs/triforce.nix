@@ -5,11 +5,11 @@
 }:
 let
   pname = "triforce";
-  version = "0.8.4";
+  version = "0.8.5.2";
 
   src = fetchurl {
     url = "https://git.triforceproject.com/triforce/downloads/releases/download/v${version}/Triforce-v${version}-x86_64.AppImage";
-    hash = "sha256-7//fCYQhcigyU6zFTQam8JaNzoooBnazlWrQdXwhUaU=";
+    hash = "sha256-YTQCl8OvQ35Q9deYy8fJa7OofNon1llzNY/nEzgbaYY=";
   };
 
   appimageContents = appimageTools.extract {
