@@ -50,7 +50,6 @@
     musika.url = "git+https://git.moontier.online/rPlakama/musika";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
     localrevisor.url = "github:rPlakama/localRevisor";
-    discord-phoenix.url = "path:/home/rplakama/Projects/discord-phoenix-mod/squashfs-root";
 
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";

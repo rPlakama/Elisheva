@@ -51,7 +51,6 @@ in
         [
           inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
           inputs.musika.packages.${pkgs.system}.default
-          inputs.discord-phoenix.packages.${pkgs.system}.default
           inputs.zapfast.packages.${pkgs.system}.default
           kritaWayland
           qbittorrent
