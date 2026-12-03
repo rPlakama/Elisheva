@@ -47,6 +47,7 @@ in
     hjem.users.${user}.packages =
       with pkgs;
       [
+        heroic
         mangohud
         lutris
         low-latency-layer
