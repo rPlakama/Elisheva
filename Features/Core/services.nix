@@ -41,6 +41,8 @@ in
     tailscale = {
       enable = true;
       openFirewall = true;
+      tailscale.extraSetFlags = if !headless then [ "--accept-dns=true" ] else [ ];
+
     };
     openssh = {
       enable = true;

@@ -5,8 +5,6 @@
     ../../Features
   ];
 
-  services.tailscale.extraSetFlags = [ "--accept-dns=true" ];
-
   core = {
 
     keyboardLayout = "us,br";
@@ -51,7 +49,7 @@
       MSIB550Board = true;
     };
     syncthing.enable = true;
-    # ia-tools.enable = true;
+    ia-tools.enable = true;
     art-toolchain.enable = true;
     benchtools.enable = true;
     coolercontrol.enable = true;

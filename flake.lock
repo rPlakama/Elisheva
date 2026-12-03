@@ -73,6 +73,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1793836618,
+        "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "79fd63528501446749c09f08cad486a58c7d173e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
@@ -148,6 +163,27 @@
       "original": {
         "owner": "duxlabs-dev",
         "repo": "dux-qt-base",
+        "type": "github"
+      }
+    },
+    "eacnix": {
+      "inputs": {
+        "lanzaboote": "lanzaboote",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795112413,
+        "narHash": "sha256-Iad9thJ9RM9z6KajIDRjHrHd0lEMm4GWqPjDS2oTL5U=",
+        "owner": "samos667",
+        "repo": "eacnix",
+        "rev": "f9b97b448fa2e8cb806f3ba542bdb75addc94dcb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "samos667",
+        "repo": "eacnix",
         "type": "github"
       }
     },
@@ -394,7 +430,7 @@
           "musika",
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay",
+        "rust-overlay": "rust-overlay_2",
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
@@ -409,6 +445,32 @@
         "owner": "kunobi-ninja",
         "ref": "stable",
         "repo": "kache",
+        "type": "github"
+      }
+    },
+    "lanzaboote": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "eacnix",
+          "nixpkgs"
+        ],
+        "pre-commit": [
+          "eacnix"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1794657966,
+        "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
+        "owner": "nix-community",
+        "repo": "lanzaboote",
+        "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "lanzaboote",
         "type": "github"
       }
     },
@@ -439,11 +501,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1795731002,
-        "narHash": "sha256-aUJGoOq5XC8HXCt0dCt4QxnlVssMwohUNDJdrzAiTaQ=",
+        "lastModified": 1796326630,
+        "narHash": "sha256-sXLV4CzF8JQFxNjUxxm/lkOZRak8DsTMFrXgzQ9NC+Q=",
         "owner": "rPlakama",
         "repo": "localRevisor",
-        "rev": "4eaa69fa34e69e0321b0d76c5f762e974e5ca2d2",
+        "rev": "e927607a40a454e6d03aab9d75fc44895ccc5071",
         "type": "github"
       },
       "original": {
@@ -843,6 +905,7 @@
         "chaotic": "chaotic",
         "disko": "disko",
         "dms": "dms",
+        "eacnix": "eacnix",
         "gsr-ui-nix": "gsr-ui-nix",
         "helium-browser": "helium-browser",
         "hjem": "hjem",
@@ -868,6 +931,28 @@
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
+          "eacnix",
+          "lanzaboote",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793870170,
+        "narHash": "sha256-0psEeQjs1g9oWQ6eVVGlCom+X3/uHyr6jSMyHVU57u8=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "19e0e6c951a7a8a7d3232c64e58d26b89df44c60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
           "musika",
           "kache",
           "nixpkgs"
@@ -887,7 +972,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_2": {
+    "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
           "zapfast",
@@ -1126,7 +1211,7 @@
     "zapfast": {
       "inputs": {
         "nixpkgs": "nixpkgs_13",
-        "rust-overlay": "rust-overlay_2"
+        "rust-overlay": "rust-overlay_3"
       },
       "locked": {
         "lastModified": 1796091439,
