@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  inputs,
   ...
 }:
 let
@@ -15,7 +14,6 @@ in
   services = {
     upower.enable = lib.mkDefault isLaptop;
     power-profiles-daemon.enable = usesPPD;
-    # bpftune.enable = true;
     devmon.enable = !headless;
     udisks2.enable = !headless;
     resolved.enable = true;
@@ -30,19 +28,18 @@ in
       useXkbConfig = true;
     };
 
-    pipewire = {
-      enable = !headless;
+    pipewire = lib.mkIf (!headless) {
+      enable = true;
       alsa = {
-        enable = !headless;
-        support32Bit = !headless;
+        enable = true;
+        support32Bit = true;
       };
-      pulse.enable = !headless;
+      pulse.enable = true;
     };
     tailscale = {
       enable = true;
       openFirewall = true;
-      tailscale.extraSetFlags = if !headless then [ "--accept-dns=true" ] else [ ];
-
+      extraSetFlags = lib.optional (!headless && !config.features.unifiedDNS.enable) "--accept-dns=true";
     };
     openssh = {
       enable = true;
@@ -50,6 +47,18 @@ in
         PasswordAuthentication = true;
         PermitRootLogin = "no";
       };
+    };
+
+    journald.settings.Journal = {
+      SystemMaxUse = "200M";
+      RuntimeMaxUse = "64M";
+      Compress = true;
+    };
+
+    logind.settings.Login = lib.mkIf headless {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchDocked = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
     };
   };
 

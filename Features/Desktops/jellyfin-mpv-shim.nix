@@ -1,3 +1,4 @@
+{ config, lib, ... }:
 let
   package =
     {
@@ -135,7 +136,7 @@ let
     };
 in
 {
-  nixpkgs.overlays = [
+  nixpkgs.overlays = lib.mkIf config.features.graphicalPkgs.enable [
     (final: prev: {
       jellyfin-mpv-shim = final.python3Packages.callPackage package {
         # jellyfin-mpv-shim v3 requires python-mpv-jsonipc >= 1.4.0 for

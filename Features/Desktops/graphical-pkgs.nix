@@ -18,16 +18,7 @@ let
   user = config.core.user;
   headless = config.core.headless;
   featureCall = config.features;
-
-  kritaWayland = pkgs.symlinkJoin {
-    name = "krita-wayland";
-    paths = [ pkgs.krita ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      wrapProgram $out/bin/krita \
-        --set-default QT_QPA_PLATFORM wayland
-    '';
-  };
+  system = pkgs.stdenv.hostPlatform.system;
 in
 {
   options.features.graphicalPkgs = {
@@ -49,10 +40,9 @@ in
       packages =
         with pkgs;
         [
-          inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-          inputs.musika.packages.${pkgs.system}.default
-          inputs.zapfast.packages.${pkgs.system}.default
-          kritaWayland
+          inputs.helium-browser.packages.${system}.default
+          inputs.musika.packages.${system}.default
+          inputs.zapfast.packages.${system}.default
           qbittorrent
           vesktop
           telegram-desktop
@@ -69,7 +59,7 @@ in
           moonlight-qt
         ];
 
-      files.".config/foot/foot.ini".text = ''
+      xdg.config.files."foot/foot.ini".text = ''
         [main]
         dpi-aware=false
         font=${featureCall.theming.monoFont}:size=${toString featureCall.theming.monoFontSize}

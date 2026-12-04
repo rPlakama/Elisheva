@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795951055,
-        "narHash": "sha256-gC9khqLWJ5yq9zCxeAgXFC06en99YW+AQhiYQh8qvew=",
+        "lastModified": 1796395266,
+        "narHash": "sha256-BNLMwgQceHvaDR86cAYqLueUCsK3UqG0m1QNmQhhh1k=",
         "ref": "refs/heads/master",
-        "rev": "c5eb8895093d1d33bb2347d71bbb2f231d67944e",
-        "revCount": 88,
+        "rev": "58e25bc84c2e2f20c6699ae1f7c9657d28fe57cb",
+        "revCount": 92,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/ao3instance"
       },

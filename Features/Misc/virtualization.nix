@@ -29,7 +29,6 @@ in
       ];
 
       users.users.${user} = {
-        group = user;
         extraGroups = [ "docker" ];
       };
 

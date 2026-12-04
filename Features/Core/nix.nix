@@ -16,6 +16,7 @@ in
       automatic = true;
       dates = "weekly";
       options = "--delete-older-than +5d";
+      randomizedDelaySec = "45m";
     };
     optimise = {
       automatic = headless;

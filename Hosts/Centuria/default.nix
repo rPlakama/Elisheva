@@ -1,27 +1,15 @@
 { ... }: {
   imports = [
     ./hardware.nix
-    ./performance.nix
     ../../Features
   ];
 
   core = {
-
     keyboardLayout = "us,br";
-    user = "rplakama";
     gpu.nvidia = true;
     cpu.amd = true;
-    zram = {
-      size = 8192;
-      algorithm = "lz4";
-    };
-    git = {
-      email = "rPlakama@proton.me";
-      user = "rPlakama";
-    };
   };
   features = {
-    neovim.enable = true;
     virtualization.enable = true;
     sunshine.enable = true;
 
@@ -35,8 +23,6 @@
       mode.impermanence = { };
     };
 
-    preservation.enable = true;
-
     gaming = {
       enable = true;
       gsr.enable = true;
@@ -45,7 +31,6 @@
     # qbit.enable = true;
     bluetooth-injct = {
       enable = true;
-      deviceMac = "40:EB:98:20:53:65";
       MSIB550Board = true;
     };
     syncthing.enable = true;
@@ -54,16 +39,8 @@
     benchtools.enable = true;
     coolercontrol.enable = true;
 
-    hyprland = {
-      enable = true;
-      noctalia.enabled = true;
-      output.vrr.enable = false;
-    };
-
-    niri = {
-      enable = true;
-      noctalia.enabled = true;
-      output.vrr.enable = false;
-    };
+    noctalia.enable = true;
+    hyprland.enable = true;
+    niri.enable = true;
   };
 }

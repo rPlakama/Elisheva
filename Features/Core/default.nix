@@ -1,11 +1,14 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib)
     mkOption
     mkEnableOption
     types
-    filterAttrs
-    hasSuffix
     ;
   inherit (types)
     str
@@ -15,28 +18,20 @@ let
     ;
 
   strOpt =
-    desc:
+    default: desc:
     mkOption {
       type = str;
+      inherit default;
       description = desc;
-      default = "";
     };
-
-  importFiles = builtins.attrNames (
-    filterAttrs (n: t: t == "regular" && hasSuffix ".nix" n && n != "default.nix") (
-      builtins.readDir ./.
-    )
-  );
 in
 {
-  imports = map (n: ./${n}) importFiles;
-
   config.boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
   options.core = {
     # Generic
-    user = strOpt "The primary user";
-    ip = strOpt "IP";
+    user = strOpt "rplakama" "The primary user";
+    ip = strOpt "" "IP";
     headless = mkEnableOption "Is the host a headless device?";
     keyboardLayout = lib.mkOption {
       type = str;
@@ -47,11 +42,7 @@ in
     # Laptop stuff
 
     isLaptop = {
-      enable = mkOption {
-        type = bool;
-        default = false;
-        description = "Whether this host is a laptop (enables battery-aware features)";
-      };
+      enable = mkEnableOption "Whether this host is a laptop (enables battery-aware features)";
       usesPPD = mkEnableOption "PPD daemon";
     };
 
@@ -62,6 +53,7 @@ in
       intel = {
         enable = mkEnableOption "Intel GPU (i915/Xe)";
         isLegacy = mkEnableOption "Intel GPU legacy drivers (i965 VA-API stack instead of iHD/oneVPL)";
+        gen12Plus = mkEnableOption "Intel iGPU is Gen 12 (Tiger Lake / Alder Lake) or newer. Leave false for Gen 8-11 such as Kaby Lake.";
       };
     };
     # Cpu
@@ -71,10 +63,10 @@ in
     };
 
     # Git
-    git.email = strOpt "git cfg email";
-    git.user = strOpt "git cfg user";
+    git.email = strOpt "rPlakama@proton.me" "git cfg email";
+    git.user = strOpt "rplakama" "git cfg user";
 
-    domain = strOpt "Domain";
+    domain = strOpt "" "Domain";
     # Zram
     zram = {
       enable = mkOption {
@@ -92,14 +84,14 @@ in
           "deflate"
           "842"
         ];
-        default = "zstd";
+        default = "lz4";
         description = "Compression algorithm for zram";
       };
 
       size = mkOption {
         type = int;
-        default = 2048;
-        description = "Fixed zram size in MiB (2048 = 2GiB)";
+        default = if config.core.headless then 4048 else 8192;
+        description = "Fixed zram size in MiB (default 4048 on headless, 8192 on desktop)";
       };
       priority = mkOption {
         type = int;

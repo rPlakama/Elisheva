@@ -1,5 +1,5 @@
-{ ... }: {
-  nixpkgs.overlays = [
+{ config, lib, ... }: {
+  nixpkgs.overlays = lib.mkIf config.features.niri.enable [
     (
       final: prev:
       let

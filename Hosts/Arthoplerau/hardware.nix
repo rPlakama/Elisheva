@@ -1,15 +1,8 @@
 {
-  config,
-  lib,
-  modulesPath,
   pkgs,
   ...
 }:
 {
-  imports = [
-    (modulesPath + "/installer/scan/not-detected.nix")
-  ];
-
   boot = {
     initrd = {
       kernelModules = [
@@ -31,23 +24,15 @@
       "snd_pci_acp6x"
     ];
 
-    kernelParams = lib.optionals (!(config.features.eacv2.enable && (config.features.eacv2.mode == "system" || config.features.eacv2._isSpecialisation))) [
+    kernelParams = [
       "iommu=pt"
       "acpi_enforce_resources=lax"
     ];
 
     extraModprobeConfig = "options rtw89_core disable_ps_mode=1";
-    kernelModules = [
-      "kvm-amd"
-    ];
   };
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-
-  hardware = {
-    cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-    firmware = with pkgs; [
-      sof-firmware
-    ];
-  };
+  hardware.firmware = with pkgs; [
+    sof-firmware
+  ];
 }

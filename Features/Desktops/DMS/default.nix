@@ -7,41 +7,21 @@
 }:
 
 let
-
   user = config.core.user;
   featureCall = config.features;
   inherit (lib)
-    mkOption
+    mkEnableOption
     mkIf
-    types
     ;
-  inherit (types) bool;
-
 in
-
 {
-
   imports = [ inputs.dms.nixosModules.dank-material-shell ];
 
-  options.features.dms-shell = {
-    enable = mkOption {
-      type = bool;
-      default = featureCall.niri.dms-shell.enabled || featureCall.hyprland.dms-shell.enabled;
-      description = "dms-shell module";
-    };
-  };
+  options.features.dms-shell.enable = mkEnableOption "DankMaterialShell";
 
   config = mkIf featureCall.dms-shell.enable {
-
-    features = {
-      niri.dms-shell.import = ''
-        include "dmsBinds.kdl"
-      '';
-      hyprland.dms-shell.import = ''require("dmsBinds")'';
-    };
-
     hjem.users.${user}.xdg.config.files =
-      {
+      lib.optionalAttrs featureCall.niri.enable {
         "niri/dmsBinds.kdl".source = ./dmsBinds.kdl;
       }
       // lib.optionalAttrs featureCall.hyprland.enable {

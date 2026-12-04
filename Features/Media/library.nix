@@ -8,14 +8,9 @@ let
   featureCall = config.features;
   kavitaPort = 3034;
   suwayomiPort = 4567;
-  suwayomiID = 2002;
-  suwayomiContainerPort = 4567;
   suwayomiDataDir = "/var/lib/suwayomi";
   ao3instanceport = 8099;
-
-  mediaGid = featureCall.mediaPermissions.gid;
   stumpPort = 10801;
-  localHost = "127.0.0.1";
 in
 {
   imports = [ inputs.ao3instance.nixosModules.default ];
@@ -83,62 +78,37 @@ in
         };
       })
       (lib.mkIf featureCall.library.suwayomi.enable {
-        users.users.suwayomi = {
-          isSystemUser = true;
-          group = "media";
-          uid = suwayomiID;
-          extraGroups = [
-            "video"
-            "render"
+        features.mediaPermissions.containers.suwayomi-server = {
+          user = "suwayomi";
+          uid = 2002;
+          image = "ghcr.io/suwayomi/suwayomi-server:latest";
+          port = suwayomiPort;
+          containerPort = suwayomiPort;
+          dataDir = suwayomiDataDir;
+          dataDirMode = "2770";
+          volumes = [
+            "${featureCall.library.downloadPath}:/home/suwayomi/.local/share/Tachidesk/downloads"
+            "${suwayomiDataDir}:/home/suwayomi/.local/share/Tachidesk"
           ];
-        };
-
-        systemd.tmpfiles.rules = [
-          "d ${suwayomiDataDir} 2770 suwayomi media -"
-        ];
-
-        features = {
-          mediaPermissions = {
-            enable = true;
-            writableServices = [ "docker-suwayomi-server" ];
+          environment = {
+            FLARESOLVERR_ENABLED = "true";
+            FLARESOLVERR_URL = "http://host.docker.internal:${toString config.services.flaresolverr.port}";
           };
-          preservation.system.directories = [ suwayomiDataDir ];
-          unifiedDNS.proxyServices.suwayomi = {
-            port = suwayomiPort;
-            icon = "sh-suwayomi";
-            description = "Manga reader (Suwayomi-Server)";
-          };
-          virtualization.containers.suwayomi-server = {
-            image = "ghcr.io/suwayomi/suwayomi-server:latest";
-            user = "${toString suwayomiID}:${toString mediaGid}";
-            ports = [ "${localHost}:${toString suwayomiPort}:${toString suwayomiContainerPort}" ];
-            volumes = [
-              "${featureCall.library.downloadPath}:/home/suwayomi/.local/share/Tachidesk/downloads"
-              "${suwayomiDataDir}:/home/suwayomi/.local/share/Tachidesk"
-            ];
-            environment = {
-              TZ = config.time.timeZone;
-              FLARESOLVERR_ENABLED = "true";
-              FLARESOLVERR_URL = "http://host.docker.internal:${toString config.services.flaresolverr.port}";
-            };
-            devices = [ "/dev/dri:/dev/dri" ];
-            extraOptions = [
-              "--add-host=host.docker.internal:host-gateway"
-              "--group-add"
-              (toString config.ids.gids.video)
-              "--group-add"
-              (toString config.ids.gids.render)
-            ];
-          };
+          extraOptions = [ "--add-host=host.docker.internal:host-gateway" ];
+          proxyName = "suwayomi";
+          icon = "sh-suwayomi";
+          description = "Manga reader (Suwayomi-Server)";
         };
       })
 
       (lib.mkIf featureCall.library.ao3instance.enable {
-
-        features.unifiedDNS.proxyServices.ao3instance = {
-          port = ao3instanceport;
-          icon = "s-ao3";
-          description = "ao3 instance";
+        features = {
+          preservation.system.directories = [ "/var/lib/ao3instance" ];
+          unifiedDNS.proxyServices.ao3instance = {
+            port = ao3instanceport;
+            icon = "s-ao3";
+            description = "ao3 instance";
+          };
         };
         services.ao3instance = {
           enable = true;

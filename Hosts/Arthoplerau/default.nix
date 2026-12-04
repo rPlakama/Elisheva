@@ -1,41 +1,23 @@
 { pkgs, ... }: {
   imports = [
     ./hardware.nix
-    ./performance.nix
     ../../Features
   ];
 
   core = {
-    user = "rplakama";
     gpu.amd = true;
     cpu.amd = true;
-    zram = {
-      size = 8192;
-      algorithm = "lz4";
-    };
     isLaptop = {
       enable = true;
       usesPPD = true;
     };
-    git = {
-      email = "rPlakama@proton.me";
-      user = "rPlakama";
-    };
   };
 
   features = {
-    neovim.enable = true;
-
-    hyprland = {
-      enable = true;
-      output.vrr.enable = true;
-      noctalia.enabled = true;
-    };
-    niri = {
-      enable = true;
-      noctalia.enabled = true;
-      output.vrr.enable = true;
-    };
+    desktop.output.vrr.enable = true;
+    noctalia.enable = true;
+    hyprland.enable = true;
+    niri.enable = true;
 
     gaming = {
       enable = true;
@@ -47,11 +29,7 @@
     ia-tools.enable = true;
     art-toolchain.enable = true;
     benchtools.enable = true;
-
-    bluetooth-injct = {
-      enable = true;
-      deviceMac = "40:EB:98:20:53:65";
-    };
+    bluetooth-injct.enable = true;
 
     disko = {
       enable = true;

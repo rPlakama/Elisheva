@@ -303,11 +303,7 @@ in
     dualDrive = mkEnableOption "SecondaryDrive declaration";
 
     swap = {
-      enable = mkOption {
-        type = bool;
-        default = false;
-        description = "Enable an optional swap partition";
-      };
+      enable = mkEnableOption "an optional swap partition";
       size = mkOption {
         type = str;
         default = "8G";
@@ -318,6 +314,8 @@ in
 
   config = mkIf cfg.enable (mkMerge [
     {
+      services.fstrim.enable = lib.mkDefault true;
+
       assertions = [
         {
           assertion = cfg.primaryDrive != "";
@@ -341,6 +339,13 @@ in
         }
       ];
     }
+    (mkIf (validLayout && isBTRFS) {
+      services.btrfs.autoScrub = {
+        enable = lib.mkDefault true;
+        interval = lib.mkDefault "monthly";
+        fileSystems = mkIf (isImpermanence && !hasSeparateNix) [ "/persistent" ];
+      };
+    })
     (mkIf (validLayout && isBTRFS && isImpermanence) {
       disko.devices = {
         nodev."/" = {

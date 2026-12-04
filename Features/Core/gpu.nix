@@ -9,8 +9,6 @@ let
   inherit (lib)
     mkMerge
     mkIf
-    mkOption
-    types
     optionals
     ;
   gpu = config.core.gpu;
@@ -50,12 +48,6 @@ in
   imports = [
     inputs.chaotic.nixosModules.default
   ];
-
-  options.core.gpu.intel.gen12Plus = mkOption {
-    type = types.bool;
-    default = false;
-    description = "Intel iGPU is Gen 12 (Tiger Lake / Alder Lake) or newer. Leave false for Gen 8-11 such as Kaby Lake.";
-  };
 
   config = mkMerge [
     # ---------------------------------------------------------------- NVIDIA

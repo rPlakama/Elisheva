@@ -7,11 +7,9 @@
 }:
 let
   inherit (lib)
-    mkOption
+    mkEnableOption
     mkIf
-    types
     ;
-  inherit (types) bool;
 
   user = config.core.user;
   featureCall = config.features;
@@ -26,16 +24,7 @@ let
   widgetsGroupRadius = 3.0;
 in
 {
-  options.features.noctalia = {
-    enable = mkOption {
-      type = bool;
-      default =
-        featureCall.niri.noctalia.enabled
-        || featureCall.umbriel.enable
-        || featureCall.hyprland.noctalia.enabled; # Should subclass this, creates inflexibility --- since might use other Desktop shell later;
-      description = "Enable Noctalia Desktop Shell.";
-    };
-  };
+  options.features.noctalia.enable = mkEnableOption "Enable Noctalia Desktop Shell.";
 
   config = mkIf featureCall.noctalia.enable {
     assertions = [
@@ -53,13 +42,9 @@ in
     };
     services.ddccontrol.enable = true;
 
-    features = {
-      niri.noctalia.import = ''include "noctaliaBinds.kdl"'';
-      hyprland.noctalia.import = ''require("noctaliaBinds")'';
-      graphicalPkgs.foot.theme = [
-        "include=/home/${user}/.config/foot/themes/noctalia"
-      ];
-    };
+    features.graphicalPkgs.foot.theme = [
+      "include=/home/${user}/.config/foot/themes/noctalia"
+    ];
     # Hjem block starts --
     hjem = {
       extraModules = [
@@ -72,15 +57,17 @@ in
           pkgs.ddcutil
         ];
 
-        files = {
-          ".config/niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
-          ".local/state/noctalia/noctalia-inhibit.fish" = {
-            source = ./noctalia-inhibit.fish;
-            executable = true;
+        xdg.config.files =
+          lib.optionalAttrs featureCall.niri.enable {
+            "niri/noctaliaBinds.kdl".source = ./NoctaliaBinds.kdl;
+          }
+          // lib.optionalAttrs featureCall.hyprland.enable {
+            "hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
           };
-        }
-        // lib.optionalAttrs featureCall.hyprland.enable {
-          ".config/hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
+
+        files.".local/state/noctalia/noctalia-inhibit.fish" = {
+          source = ./noctalia-inhibit.fish;
+          executable = true;
         };
 
         programs.noctalia = {

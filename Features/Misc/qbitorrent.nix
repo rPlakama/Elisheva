@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -39,16 +38,10 @@ in
       };
     };
 
-    hjem.users.${user}.packages = lib.optionals (!headless) (
-      with pkgs;
-      [
-        qbittorrent
-      ]
-    );
     services = {
       qui = {
         secretFile = config.sops.secrets."qui/secret".path;
-        group = "media";
+        group = lib.mkIf headless "media";
         enable = headless;
         settings = {
           port = 3000;
@@ -57,7 +50,7 @@ in
       };
       qbittorrent = {
         enable = true;
-        group = "media";
+        group = lib.mkIf headless "media";
         serverConfig = {
           LegalNotice.Accepted = true;
           BitTorrent.Session = {

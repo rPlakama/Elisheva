@@ -23,17 +23,19 @@ let
       icon = "si-radarr";
       description = "Movie management";
     };
-    #lidarr = {
-    #  port = 8686;
-    #  icon = "sh-lidarr";
-    #  description = "Music management";
-    #};
+  }
+  // lib.optionalAttrs featureCall.rrstack.lidarr.enable {
+    lidarr = {
+      port = 8686;
+      icon = "sh-lidarr";
+      description = "Music management";
+    };
   };
 
   mediaNonPermissions = {
     flaresolverr = {
       port = 8191;
-      icon = "si-flareresolver";
+      icon = "si-flaresolverr";
       description = "Resolve flare";
     };
 
@@ -43,34 +45,34 @@ let
       description = "Indexer manager";
     };
   };
+
+  allServices = mediaServicesWithPermissions // mediaNonPermissions;
 in
 {
-  options.features.rrstack.enable = lib.mkEnableOption "*-rr stack (Sonarr, Radarr, Jackett, Prowlarr)";
+  options.features.rrstack = {
+    enable = lib.mkEnableOption "*-rr stack (Sonarr, Radarr, Jackett, Prowlarr)";
+    lidarr.enable = lib.mkEnableOption "Lidarr music management";
+  };
 
   config = lib.mkIf featureCall.rrstack.enable {
     features = {
       mediaPermissions.enable = true;
-      preservation.system.directories = [
-        "/var/lib/jackett"
-        "/var/lib/sonarr"
-        "/var/lib/radarr"
-        # "/var/lib/lidarr"
-        "/var/lib/prowlarr"
-        "/var/lib/flareresolver"
-      ];
-      unifiedDNS.proxyServices = mediaServicesWithPermissions // mediaNonPermissions;
+      preservation.system.directories = map (name: "/var/lib/${name}") (builtins.attrNames allServices);
+      unifiedDNS.proxyServices = allServices;
     };
     services =
-      (lib.mapAttrs (name: svc: {
+      (lib.mapAttrs (_: _: {
         enable = true;
         group = "media";
       }) mediaServicesWithPermissions)
-      // (lib.mapAttrs (name: svc: {
+      // (lib.mapAttrs (_: _: {
         enable = true;
       }) mediaNonPermissions);
 
     networking.firewall.interfaces."docker0".allowedTCPPorts = [ config.services.flaresolverr.port ];
 
-    # systemd.services.lidarr.path = [ pkgs.ffmpeg-full ];
+    systemd.services.lidarr = lib.mkIf featureCall.rrstack.lidarr.enable {
+      path = [ pkgs.ffmpeg-full ];
+    };
   };
 }

@@ -80,6 +80,11 @@ in {
     };
 
     cursorTheme = strOpt "volantes_light_cursors" "Cursor theme name for the compositor";
+    cursorPackage = mkOption {
+      type = types.package;
+      default = pkgs.volantes-cursors;
+      description = "Cursor theme package";
+    };
     cursorSize = intOpt 24 "Cursor size in pixels";
     iconTheme = strOpt "Papirus-Dark" "Icon theme name (gtk)";
     fontFamily = strOpt "Montserrat Medium" "UI / sans-serif font family";
@@ -115,9 +120,9 @@ in {
     ];
 
     hjem.users.${user} = {
-      packages = with pkgs; [
-        volantes-cursors
-        papirus-icon-theme
+      packages = [
+        featureCall.theming.cursorPackage
+        pkgs.papirus-icon-theme
       ];
 
       environment.sessionVariables = {
@@ -126,9 +131,12 @@ in {
         XCURSOR_SIZE = toString cursorSize;
       };
 
+      xdg.config.files = {
+        "gtk-3.0/settings.ini".text = gtkSettings;
+        "gtk-4.0/settings.ini".text = gtkSettings;
+      };
+
       files = {
-        ".config/gtk-3.0/settings.ini".text = gtkSettings;
-        ".config/gtk-4.0/settings.ini".text = gtkSettings;
         ".icons/default/index.theme".text = cursorIndexTheme;
         ".local/share/icons/default/index.theme".text = cursorIndexTheme;
         ".Xresources".text = xresources;

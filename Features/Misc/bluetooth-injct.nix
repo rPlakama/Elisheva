@@ -15,7 +15,7 @@ in
 
     deviceMac = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
-      default = null;
+      default = "40:EB:98:20:53:65";
       example = "AA:BB:CC:DD:EE:FF";
       description = "Optional Bluetooth MAC address (e.g., FiiO BTR11) to strip SNIFF/RSWITCH link policies on connection.";
     };

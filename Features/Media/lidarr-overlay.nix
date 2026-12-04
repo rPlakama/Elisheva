@@ -1,5 +1,5 @@
-{lib, ...}: {
-  nixpkgs.overlays = [
+{ config, lib, ... }: {
+  nixpkgs.overlays = lib.mkIf (config.features.rrstack.enable && config.features.rrstack.lidarr.enable) [
     (final: prev: {
       lidarr = prev.stdenv.mkDerivation rec {
         pname = "lidarr";

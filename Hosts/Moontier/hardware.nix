@@ -1,12 +1,9 @@
 {
-  config,
   lib,
-  modulesPath,
+  pkgs,
   ...
 }:
 let
-  cpu = config.core.cpu;
-
   dotnetWorkstationEnv = {
     DOTNET_GCServer = "0";
     DOTNET_EnableDiagnostics = "0";
@@ -121,10 +118,6 @@ let
 
     # Heavy CPU/IO background workers
     syncthing = {
-      CPUWeight = 20;
-      Nice = 15;
-      IOWeight = 10;
-      IOSchedulingClass = "idle";
       CPUQuota = "150%";
       MemoryHigh = "512M";
       MemoryMax = "768M";
@@ -147,10 +140,6 @@ let
 
 in
 {
-  imports = [
-    (modulesPath + "/installer/scan/not-detected.nix")
-  ];
-
   boot = {
     initrd.availableKernelModules = [
       "xhci_pci"
@@ -159,8 +148,7 @@ in
       "sd_mod"
     ];
     initrd.kernelModules = [ ];
-    kernelModules = if cpu.intel then [ "kvm-intel" ] else [ "kvm-amd" ];
-    extraModulePackages = [ ];
+    kernelParams = [ "i915.enable_guc=2" ];
   };
 
   fileSystems."/" = {
@@ -183,9 +171,6 @@ in
       "dmask=0077"
     ];
   };
-
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
   # Block device & I/O Queue Tuning for mixed random + sequential HDD workloads
   services.udev.extraRules = ''
@@ -220,12 +205,22 @@ in
       blocky.environment = {
         GOMEMLIMIT = "224MiB";
       };
-      syncthing.environment = {
-        GOMAXPROCS = "2";
-        GOMEMLIMIT = "384MiB";
-      };
       forgejo.environment = {
         GOMEMLIMIT = "320MiB";
+      };
+      tailscale-udp-gro = {
+        description = "Enable UDP GRO forwarding and ring tuning on enp2s0";
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = [
+            "-${pkgs.ethtool}/bin/ethtool -K enp2s0 rx-udp-gro-forwarding on rx-gro-list off"
+            "-${pkgs.ethtool}/bin/ethtool -G enp2s0 rx 4096 tx 4096"
+          ];
+        };
       };
     }
   ];

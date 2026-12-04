@@ -26,6 +26,19 @@ in
           guiAddress = "127.0.0.1:${toString guiPort}";
           openDefaultPorts = true;
         };
+
+        systemd.services.syncthing = {
+          environment = {
+            GOMAXPROCS = lib.mkDefault "2";
+            GOMEMLIMIT = lib.mkDefault "384MiB";
+          };
+          serviceConfig = {
+            CPUWeight = lib.mkDefault 20;
+            Nice = lib.mkDefault 15;
+            IOWeight = lib.mkDefault 10;
+            IOSchedulingClass = lib.mkDefault "idle";
+          };
+        };
       }
       (lib.mkIf headless {
         services.syncthing = {

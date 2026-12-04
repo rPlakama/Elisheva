@@ -17,7 +17,7 @@ in
     email = lib.mkOption {
       type = lib.types.str;
       description = "Email for ACME/Let's Encrypt notifications";
-      default = "";
+      default = config.core.git.email;
     };
 
     proxyServices = lib.mkOption {
@@ -209,6 +209,17 @@ in
         recommendedOptimisation = true;
         recommendedProxySettings = true;
         recommendedTlsSettings = true;
+        eventsConfig = ''
+          worker_connections 2048;
+          multi_accept on;
+        '';
+        appendHttpConfig = ''
+          keepalive_requests 1000;
+          open_file_cache max=4096 inactive=30s;
+          open_file_cache_valid 60s;
+          open_file_cache_min_uses 2;
+          open_file_cache_errors on;
+        '';
         virtualHosts = lib.mapAttrs' (
           name: svc:
           lib.nameValuePair "${name}.${domain}" {

@@ -12,7 +12,6 @@ in
   networking.networkmanager.enable = true;
 
   users.users.${user} = {
-    group = user;
     extraGroups = [ "networkmanager" ];
   };
 

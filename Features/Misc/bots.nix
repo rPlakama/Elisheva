@@ -7,28 +7,33 @@
 let
   featureCall = config.features;
   user = config.core.user;
+
+  mkBot =
+    {
+      description,
+      dir,
+      binary,
+      path,
+    }:
+    {
+      inherit description path;
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network.target" ];
+
+      serviceConfig = {
+        ExecStart = "/home/${user}/ascending-bots/${dir}/${binary}";
+        WorkingDirectory = "/home/${user}/ascending-bots/${dir}";
+        User = user;
+        Restart = "on-failure";
+        RestartSec = "5s";
+      };
+    };
 in
 {
   options.features.bots = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Bots Configuration";
-    };
-    whatsapp-bot = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Enable WhatsApp Bot";
-      };
-    };
-    oxydo-bot = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Enable Oxydo Bot";
-      };
-    };
+    enable = lib.mkEnableOption "Bots Configuration";
+    whatsapp-bot.enable = lib.mkEnableOption "Enable WhatsApp Bot";
+    oxydo-bot.enable = lib.mkEnableOption "Enable Oxydo Bot";
   };
 
   config = lib.mkIf featureCall.bots.enable {
@@ -36,45 +41,27 @@ in
 
     systemd.services = lib.mkMerge [
       (lib.mkIf featureCall.bots.whatsapp-bot.enable {
-        whatsapp-bot = {
+        whatsapp-bot = mkBot {
           description = "WhatsApp Bot";
-          wantedBy = [ "multi-user.target" ];
-          after = [ "network.target" ];
-
+          dir = "whatsapp-bot";
+          binary = "whatsapp-summarizer-linux-amd64";
           path = with pkgs; [
             ffmpeg
             imagemagick
             libwebp
           ];
-
-          serviceConfig = {
-            ExecStart = "/home/${user}/ascending-bots/whatsapp-bot/whatsapp-summarizer-linux-amd64";
-            WorkingDirectory = "/home/${user}/ascending-bots/whatsapp-bot";
-            User = user;
-            Restart = "on-failure";
-            RestartSec = "5s";
-          };
         };
       })
 
       (lib.mkIf featureCall.bots.oxydo-bot.enable {
-        oxydo-bot = {
+        oxydo-bot = mkBot {
           description = "Oxydo Bot";
-          wantedBy = [ "multi-user.target" ];
-          after = [ "network.target" ];
-
+          dir = "oxydo-bot";
+          binary = "oxydo-bot";
           path = with pkgs; [
             ffmpeg
             libwebp
           ];
-
-          serviceConfig = {
-            ExecStart = "/home/${user}/ascending-bots/oxydo-bot/oxydo-bot";
-            WorkingDirectory = "/home/${user}/ascending-bots/oxydo-bot";
-            User = user;
-            Restart = "on-failure";
-            RestartSec = "5s";
-          };
         };
       })
     ];

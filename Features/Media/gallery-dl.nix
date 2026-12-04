@@ -70,11 +70,7 @@ let
 in
 {
   options.features.galleryDl = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "gallery-dl manga downloader (Direct connection with stealth/slow intervals)";
-    };
+    enable = lib.mkEnableOption "gallery-dl manga downloader (Direct connection with stealth/slow intervals)";
     urls = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ "" ];
@@ -87,7 +83,7 @@ in
       gallery-dl
     ];
 
-    hjem.users.${user}.files.".config/gallery-dl/config.json".text = builtins.toJSON galleryDlConfig;
+    hjem.users.${user}.xdg.config.files."gallery-dl/config.json".text = builtins.toJSON galleryDlConfig;
 
     systemd.services.gallery-dl = {
       description = "gallery-dl Manga Downloader (Stealth Mode)";

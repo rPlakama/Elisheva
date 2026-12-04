@@ -76,7 +76,7 @@ in
   options.features.preservation = {
     enable = mkOption {
       type = types.bool;
-      default = false;
+      default = featureCall.disko.enable && featureCall.disko.mode.impermanence != null;
       description = "Enable impermanence with persistent state";
     };
 

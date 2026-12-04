@@ -7,6 +7,15 @@
 }:
 let
   featureCall = config.features;
+  kritaWayland = pkgs.symlinkJoin {
+    name = "krita-wayland";
+    paths = [ pkgs.krita ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/krita \
+        --set-default QT_QPA_PLATFORM wayland
+    '';
+  };
 in
 {
 
@@ -16,9 +25,9 @@ in
   options.features.art-toolchain.enable = lib.mkEnableOption "Art-tool kit";
 
   config = lib.mkIf featureCall.art-toolchain.enable {
-    environment.systemPackages = with pkgs; [
-      krita
-      blender
+    environment.systemPackages = [
+      kritaWayland
+      pkgs.blender
     ];
     programs.craftapps = {
       enable = true;
