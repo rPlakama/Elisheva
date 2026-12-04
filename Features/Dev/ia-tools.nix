@@ -10,6 +10,8 @@ let
   featureCall = config.features;
   user = config.core.user;
   gpu = config.core.gpu;
+  system = pkgs.stdenv.hostPlatform.system;
+
   ollamaPkg =
     if gpu.nvidia then
       pkgsM.ollama-cuda
@@ -17,16 +19,31 @@ let
       pkgsM.ollama-rocm
     else
       pkgsM.ollama;
+
+  llamaCppPkg =
+    if gpu.nvidia then
+      inputs.llama-cpp.packages.${system}.cuda
+    else if gpu.amd then
+      inputs.llama-cpp.packages.${system}.rocm
+    else
+      inputs.llama-cpp.packages.${system}.default;
 in
 {
-  options.features.ia-tools.enable = lib.mkEnableOption "General IA Tools";
+  options.features.ia-tools = {
+    enable = lib.mkEnableOption "General IA Tools";
+    LocalInference.enable = lib.mkEnableOption "Local LLM inference tools (llama.cpp and Hugging Face CLI)";
+  };
 
   config = lib.mkIf featureCall.ia-tools.enable {
-
-    environment.systemPackages = [ ollamaPkg ];
+    environment.systemPackages =
+      [ ollamaPkg ]
+      ++ lib.optionals featureCall.ia-tools.LocalInference.enable [
+        llamaCppPkg
+        pkgs.python3Packages.huggingface-hub
+      ];
 
     hjem.users.${user}.packages = (
-      with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      with inputs.llm-agents.packages.${system};
       [
         opencode
         dsh

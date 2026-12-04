@@ -34,7 +34,10 @@
       MSIB550Board = true;
     };
     syncthing.enable = true;
-    ia-tools.enable = true;
+    ia-tools = {
+      enable = true;
+      LocalInference.enable = true;
+    };
     art-toolchain.enable = true;
     benchtools.enable = true;
     coolercontrol.enable = true;
