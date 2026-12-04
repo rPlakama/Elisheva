@@ -3,6 +3,7 @@
   config,
   pkgs,
   inputs,
+  pkgsM,
   ...
 }:
 let
@@ -11,11 +12,11 @@ let
   gpu = config.core.gpu;
   ollamaPkg =
     if gpu.nvidia then
-      pkgs.ollama-cuda
+      pkgsM.ollama-cuda
     else if gpu.amd then
-      pkgs.ollama-rocm
+      pkgsM.ollama-rocm
     else
-      pkgs.ollama;
+      pkgsM.ollama;
 in
 {
   options.features.ia-tools.enable = lib.mkEnableOption "General IA Tools";

@@ -27,6 +27,7 @@
     syncthing.enable = true;
     virtualization.enable = true;
     ia-tools.enable = true;
+    };
     art-toolchain.enable = true;
     benchtools.enable = true;
     bluetooth-injct.enable = true;
