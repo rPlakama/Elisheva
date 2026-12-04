@@ -15,7 +15,6 @@ in
   config = lib.mkIf featureCall.benchtools.enable {
     environment.systemPackages = with pkgs; [
       stress-ng
-      passmark-performancetest
       geekbench_7
       inputs.twatch.packages.${pkgs.stdenv.hostPlatform.system}.default
 
