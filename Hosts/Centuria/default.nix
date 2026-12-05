@@ -8,7 +8,14 @@
     keyboardLayout = "us,br";
     gpu.nvidia = true;
     cpu.amd = true;
-    sshRing.sopsKey = null; # TODO: add ssh-keyring/centuria to secrets.yaml and set "ssh-keyring/centuria"
+    sshRing = {
+      receive = [
+        "Moontier"
+        "Arthoplerau"
+      ];
+      sopsKey = "ssh-keyring/centuria";
+    };
+
   };
   features = {
     virtualization.enable = true;
