@@ -7,7 +7,13 @@
   ];
 
   core = {
-    sshRing.sopsKey = "ssh-keyring/arthoplerau";
+    sshRing = {
+      receive = [
+        "Centuria"
+        "Moontier"
+      ];
+      sopsKey = "ssh-keyring/arthoplerau";
+    };
     gpu.amd = true;
     cpu.amd = true;
     isLaptop = {
