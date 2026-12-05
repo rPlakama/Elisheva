@@ -43,7 +43,7 @@ in
       pkgs.python3Packages.huggingface-hub
     ];
 
-    features.preservation.system.directories = lib.optionals (featureCall.ai-tools.LocalInference.enable) "/var/lib/models";
+    featureCall.preservation.system.directories = lib.optionals (featureCall.ai-tools.LocalInference.enable) "/var/lib/models";
 
     hjem.users.${user}.packages = (
       with inputs.llm-agents.packages.${system};
