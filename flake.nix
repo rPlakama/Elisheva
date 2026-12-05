@@ -30,7 +30,6 @@
     umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
     luciole.url = "git+https://github.com/noctalia-dev/luciole";
 
-    zapfast.url = "github:crmne/zapfast";
     llama-cpp.url = "github:ggml-org/llama.cpp";
 
     hjem = {
