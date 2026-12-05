@@ -32,7 +32,12 @@
       enable = true;
       gsr.enable = true;
     };
-    flatpak.enable = true;
+    eacv2.enable = true;
+    lanzaboote.enable = true;
+    flatpak = {
+      enable = true;
+      packages = [ "com.epicgames.launcher" ];
+    };
 
     syncthing.enable = true;
     virtualization.enable = true;

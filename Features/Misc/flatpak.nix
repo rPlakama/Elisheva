@@ -37,10 +37,7 @@ in
         onCalendar = "weekly";
       };
 
-      packages = [
-        "com.epicgames.launcher"
-      ]
-      ++ cfg.packages;
+      packages = cfg.packages;
     };
   };
 }

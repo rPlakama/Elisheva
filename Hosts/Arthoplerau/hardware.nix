@@ -1,4 +1,6 @@
 {
+  config,
+  lib,
   pkgs,
   ...
 }:
@@ -24,7 +26,7 @@
       "snd_pci_acp6x"
     ];
 
-    kernelParams = [
+    kernelParams = lib.optionals (!config.features.eacv2._isSpecialisation) [
       "iommu=pt"
       "acpi_enforce_resources=lax"
     ];
