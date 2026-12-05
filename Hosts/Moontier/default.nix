@@ -24,6 +24,7 @@
     headless = true;
     sshRing = {
       sopsKey = "ssh-keyring/moontier";
+      disablePasswordAuth = true;
       receive = [
         "Arthoplerau"
         "Centuria"

@@ -8,6 +8,8 @@ let
   inherit (lib)
     mkOption
     mkIf
+    mkDefault
+    mkMerge
     types
     filter
     map
@@ -47,9 +49,26 @@ let
 
   hasSopsKeys = receivedSopsKeys != [ ];
   sopsTemplateName = "ssh-ring-${user}";
+
+  hasAuthorizedKeys =
+    receivedLiteralKeys != [ ]
+    || hasSopsKeys
+    || config.users.users.${user}.openssh.authorizedKeys.keys != [ ];
 in
 {
   options.core.sshRing = {
+    enable = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Enable declarative SSH ring key management (OpenSSH itself remains enabled).";
+    };
+
+    disablePasswordAuth = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Disable OpenSSH password and keyboard-interactive authentication. Requires at least one authorized SSH key to prevent lockout.";
+    };
+
     key = mkOption {
       type = types.nullOr (types.either types.str (types.listOf types.str));
       default = null;
@@ -75,8 +94,23 @@ in
     };
   };
 
-  config = {
+  config = mkMerge [
+    {
+      services.openssh = {
+        enable = true;
+        settings = {
+          PasswordAuthentication = mkDefault true;
+          PermitRootLogin = "no";
+        };
+      };
+    }
+
+    (mkIf cfg.enable {
     assertions = [
+      {
+        assertion = !cfg.disablePasswordAuth || hasAuthorizedKeys;
+        message = "core.sshRing: host '${currentHost}' enables core.sshRing.disablePasswordAuth, but has no authorized SSH keys (via core.sshRing.receive or users.users.${user}.openssh.authorizedKeys.keys). Refusing to disable password authentication to prevent lockout.";
+      }
       {
         assertion = unknownProviders == [ ];
         message =
@@ -120,8 +154,15 @@ in
       };
     };
 
-    services.openssh.authorizedKeysFiles = mkIf hasSopsKeys [
-      "/run/secrets/rendered/ssh-ring-%u"
-    ];
-  };
+      services.openssh = {
+        authorizedKeysFiles = mkIf hasSopsKeys [
+          "/run/secrets/rendered/ssh-ring-%u"
+        ];
+        settings = mkIf cfg.disablePasswordAuth {
+          PasswordAuthentication = false;
+          KbdInteractiveAuthentication = false;
+        };
+      };
+    })
+  ];
 }

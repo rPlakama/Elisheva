@@ -41,13 +41,6 @@ in
       openFirewall = true;
       extraSetFlags = lib.optional (!headless && !config.features.unifiedDNS.enable) "--accept-dns=true";
     };
-    openssh = {
-      enable = true;
-      settings = {
-        PasswordAuthentication = true;
-        PermitRootLogin = "no";
-      };
-    };
 
     journald.settings.Journal = {
       SystemMaxUse = "200M";
