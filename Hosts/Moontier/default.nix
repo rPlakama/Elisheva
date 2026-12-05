@@ -22,6 +22,13 @@
     };
     cpu.intel = true;
     headless = true;
+    sshRing = {
+      sopsKey = "ssh-keyring/moontier";
+      receive = [
+        "Arthoplerau"
+        "Centuria"
+      ];
+    };
   };
 
   services.tailscale.useRoutingFeatures = "both";

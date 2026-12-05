@@ -8,6 +8,7 @@
     keyboardLayout = "us,br";
     gpu.nvidia = true;
     cpu.amd = true;
+    sshRing.sopsKey = null; # TODO: add ssh-keyring/centuria to secrets.yaml and set "ssh-keyring/centuria"
   };
   features = {
     virtualization.enable = true;
@@ -28,6 +29,7 @@
       gsr.enable = true;
       triforce.enable = true;
     };
+    flatpak.enable = true;
     # qbit.enable = true;
     bluetooth-injct = {
       enable = true;

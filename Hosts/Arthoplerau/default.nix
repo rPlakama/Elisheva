@@ -1,10 +1,13 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
+
   imports = [
     ./hardware.nix
     ../../Features
   ];
 
   core = {
+    sshRing.sopsKey = "ssh-keyring/arthoplerau";
     gpu.amd = true;
     cpu.amd = true;
     isLaptop = {
@@ -23,6 +26,7 @@
       enable = true;
       gsr.enable = true;
     };
+    flatpak.enable = true;
 
     syncthing.enable = true;
     virtualization.enable = true;

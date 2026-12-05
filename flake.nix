@@ -60,10 +60,13 @@
       url = "github:Infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs =
     inputs@{
+      self,
       nixpkgs,
       sops-nix,
       disko,
@@ -96,7 +99,10 @@
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (
         hostname:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs pkgsM pkgsS; };
+          specialArgs = {
+            inherit inputs pkgsM pkgsS;
+            hosts = self.nixosConfigurations;
+          };
           modules = [
             inputs.hjem.nixosModules.default
             sops-nix.nixosModules.sops
