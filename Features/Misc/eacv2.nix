@@ -236,8 +236,10 @@ in
                 }
               ))
 
-              (lib.mkIf config.core.gpu.nvidia {
+              (lib.mkIf config.core.gpu.nvidia.enable {
                 # Override Features/Core/gpu.nix's .latest (linuxPackages_cachyos-eac-bin exposes pre-signed .stable/.production & .legacy_580)
+                core.gpu.nvidia.gpuUnlock.enable = lib.mkForce false;
+                core.gpu.nvidia.nvdriver.enable = lib.mkForce false;
                 hardware.nvidia.package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.stable;
                 hardware.nvidia.open = lib.mkForce true;
               })

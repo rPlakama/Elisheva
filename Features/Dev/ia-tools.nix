@@ -13,7 +13,7 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 
   ollamaPkg =
-    if gpu.nvidia then
+    if gpu.nvidia.enable then
       pkgsM.ollama-cuda
     else if gpu.amd then
       pkgsM.ollama-rocm
@@ -21,7 +21,7 @@ let
       pkgsM.ollama;
 
   llamaCppPkg =
-    if gpu.nvidia then
+    if gpu.nvidia.enable then
       inputs.llama-cpp.packages.${system}.cuda
     else if gpu.amd then
       inputs.llama-cpp.packages.${system}.rocm

@@ -67,6 +67,21 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    gpu-unlock = {
+      url = "github:Sticzu/nixos-gpu-unlock";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nvdriver = {
+      url = "github:nvdriver/nvdriver";
+      flake = false;
+    };
+
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

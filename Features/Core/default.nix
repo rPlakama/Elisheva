@@ -49,7 +49,33 @@ in
     # gpu
     gpu = {
       amd = mkEnableOption "AMD GPU (RADV/amdgpu)";
-      nvidia = mkEnableOption "Nvidia GPU (nvidia/nouveau)";
+      nvidia = {
+        enable = mkEnableOption "Nvidia GPU";
+        gpuUnlock = {
+          enable = mkEnableOption "Zagitta/gpu-unlock 2.0 via Sticzu/nixos-gpu-unlock (unlocks Tensor Core throughput on RTX 20/30/40 in early initrd)";
+          targets = strOpt "all" "PCI targets passed to gpu_unlock.targets (\"all\" or comma-separated PCI BDFs like \"0000:01:00.0\")";
+          resume = mkEnableOption "Re-apply gpu_unlock after suspend-to-RAM resume (gpu_unlock.resume=1)";
+        };
+        nvdriver = {
+          enable = mkEnableOption "Clean-room Rust NVIDIA kernel driver (nvdriver / nvidia_rs.ko) replacing stock nvidia kernel modules";
+          desktopKms = mkOption {
+            type = bool;
+            default = !config.core.headless;
+            description = "Load standalone nvdriver KMS modules (nvidia_rs_modeset, nvidia_rs_drm with modeset=1) for desktop/Wayland output";
+          };
+          modprobeArgs = strOpt "runtime_engines=1 pci_target=*" "Module parameters passed to nvidia_rs via modprobe.d";
+          package = mkOption {
+            type = types.nullOr types.package;
+            default = null;
+            description = "Optional override for the NVIDIA userspace/GSP firmware package used with nvdriver (defaults to boot.kernelPackages.nvidiaPackages.legacy_580)";
+          };
+          preGspFirmware = mkOption {
+            type = types.nullOr types.path;
+            default = null;
+            description = "Optional path to extracted pre-GSP firmware directory (nvidia-rs/580.178.04/*.fw) for Maxwell/Pascal/Volta GPUs";
+          };
+        };
+      };
       intel = {
         enable = mkEnableOption "Intel GPU (i915/Xe)";
         isLegacy = mkEnableOption "Intel GPU legacy drivers (i965 VA-API stack instead of iHD/oneVPL)";

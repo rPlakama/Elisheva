@@ -36,7 +36,9 @@
     lanzaboote.enable = true;
     flatpak = {
       enable = true;
-      packages = [ "com.epicgames.launcher" ];
+      packages = [
+        "com.epicgames.launcher"
+      ];
     };
 
     syncthing.enable = true;

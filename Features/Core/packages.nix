@@ -44,7 +44,7 @@ in
         jq
         fd
       ]
-      ++ optionals (!gpu.nvidia) [ btop-rocm ]
-      ++ optionals gpu.nvidia [ btop-cuda ];
+      ++ optionals (!gpu.nvidia.enable) [ btop-rocm ]
+      ++ optionals gpu.nvidia.enable [ btop-cuda ];
   };
 }

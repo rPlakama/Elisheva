@@ -350,6 +350,26 @@
         "url": "https://repo.dec05eba.com/gpu-screen-recorder-ui"
       }
     },
+    "gpu-unlock": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794341122,
+        "narHash": "sha256-DFStHoOlt+30K0nrVpGWRQWPW7i4kIJ3GZcIF9K0bkI=",
+        "owner": "Sticzu",
+        "repo": "nixos-gpu-unlock",
+        "rev": "bab15b53ad19cc84417e5047d5c25cf17b005ee4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sticzu",
+        "repo": "nixos-gpu-unlock",
+        "type": "github"
+      }
+    },
     "gsr-ui-nix": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -918,6 +938,22 @@
         "type": "github"
       }
     },
+    "nvdriver": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796518354,
+        "narHash": "sha256-+BCVnbUT87A1jRMLA8ucxEzQCrRWibDpSysNXsz9XpQ=",
+        "owner": "nvdriver",
+        "repo": "nvdriver",
+        "rev": "40b15f121a0d0f36d20299fc8f274ab6bf936d4b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nvdriver",
+        "repo": "nvdriver",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -981,6 +1017,7 @@
         "chaotic": "chaotic",
         "disko": "disko",
         "dms": "dms",
+        "gpu-unlock": "gpu-unlock",
         "gsr-ui-nix": "gsr-ui-nix",
         "helium-browser": "helium-browser",
         "hjem": "hjem",
@@ -998,8 +1035,10 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
+        "nvdriver": "nvdriver",
         "preservation": "preservation",
         "quickshell": "quickshell",
+        "rust-overlay": "rust-overlay_3",
         "sops-nix": "sops-nix",
         "twatch": "twatch",
         "umbriel": "umbriel"
@@ -1040,6 +1079,26 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "8bbfc858c7b85f5e6ed6d6cc201ffcee1bb08a9b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796466421,
+        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
         "type": "github"
       },
       "original": {
