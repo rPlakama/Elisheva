@@ -11,6 +11,7 @@ let
   suwayomiDataDir = "/var/lib/suwayomi";
   ao3instanceport = 8099;
   stumpPort = 10801;
+  luthescaPort = 8123;
 in
 {
   imports = [ inputs.ao3instance.nixosModules.default ];
@@ -26,6 +27,7 @@ in
     stump.enable = lib.mkEnableOption "Stump free and open source comics, manga and digital book server with OPDS support";
     suwayomi.enable = lib.mkEnableOption "Suwayomi-Server (Tachidesk) manga reader";
     ao3instance.enable = lib.mkEnableOption "AO3 instance";
+    luthesca.enable = lib.mkEnableOption "Luthesca, a personal Library.";
   };
   config = lib.mkIf featureCall.library.enable (
     lib.mkMerge [
@@ -101,6 +103,17 @@ in
         };
       })
 
+      (lib.mkIf featureCall.library.luthesca.enable {
+        features = {
+          preservation.system.directories = [ "/var/lib/luthesca" ];
+          unifiedDNS.proxyServices.luthesca.port = luthescaPort;
+        };
+        services.luthesca = {
+          enable = true;
+          port = luthescaPort;
+          openFirewall = false;
+        };
+      })
       (lib.mkIf featureCall.library.ao3instance.enable {
         features = {
           preservation.system.directories = [ "/var/lib/ao3instance" ];
