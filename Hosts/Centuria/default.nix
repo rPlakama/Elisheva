@@ -8,7 +8,7 @@
     keyboardLayout = "us,br";
     gpu.nvidia = {
       enable = true;
-      gpuUnlock.enable = true;
+      gpuUnlock.enable = false;
       nvdriver.enable = true;
     };
     cpu.amd = true;

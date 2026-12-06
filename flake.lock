@@ -581,11 +581,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1796000681,
-        "narHash": "sha256-iBqShDL3eIsRwyOCkyoY9HgbBuOu1qXHq/t11btRK+A=",
+        "lastModified": 1796520621,
+        "narHash": "sha256-YOmEZQpTsUp8MzcNcds+AIy0PNESfpxJ63+/OXaB6ok=",
         "ref": "refs/heads/master",
-        "rev": "de8b00159e9c52589f164755364c338305fe5ca5",
-        "revCount": 1036,
+        "rev": "68b2abe6a04193a5138f3fc6df74e15cbdbf1fae",
+        "revCount": 1040,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/musika"
       },
