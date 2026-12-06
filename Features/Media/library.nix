@@ -14,7 +14,10 @@ let
   luthescaPort = 8123;
 in
 {
-  imports = [ inputs.ao3instance.nixosModules.default ];
+  imports = [
+    inputs.luthesca.nixosModules.default
+    inputs.ao3instance.nixosModules.default
+  ];
 
   options.features.library = {
     enable = lib.mkEnableOption "Library Master Switch";
