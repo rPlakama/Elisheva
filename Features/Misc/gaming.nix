@@ -11,7 +11,7 @@ let
   gsrPkg = inputs.gsr-ui-nix.packages.${pkgs.stdenv.hostPlatform.system}.gpu-screen-recorder;
   gsrEnable = featureCall.gaming.gsr.enable;
 
-  triforce = pkgs.callPackage ../../pkgs/triforce.nix { };
+  hookshot = pkgs.callPackage ../../pkgs/hookshot.nix { };
 in
 {
   options.features.gaming = {
@@ -33,7 +33,7 @@ in
       description = "Enable Gamemode (part of the bundle, can be opted out)";
     };
     gsr.enable = lib.mkEnableOption "Enable GPU Screen Recorder";
-    triforce.enable = lib.mkEnableOption "Triforce (native Ocarina of Time recomp)";
+    hookshot.enable = lib.mkEnableOption "Hookshot (native Ocarina of Time recomp)";
   };
 
   config = lib.mkIf featureCall.gaming.enable {
@@ -42,7 +42,14 @@ in
       "Games"
     ];
 
-    boot.kernelModules = [ "ntsync" ];
+    boot = {
+      kernelModules = [ "ntsync" ] ++ lib.optionals featureCall.gaming.hookshot.enable [ "udmabuf" ];
+      kernelParams = lib.optionals featureCall.gaming.hookshot.enable [ "udmabuf.size_limit_mb=1024" ];
+    };
+
+    services.udev.extraRules = lib.mkIf featureCall.gaming.hookshot.enable ''
+      KERNEL=="udmabuf", SUBSYSTEM=="misc", TAG+="uaccess"
+    '';
 
     hjem.users.${user}.packages =
       with pkgs;
@@ -51,7 +58,7 @@ in
         lutris
         low-latency-layer
       ]
-      ++ lib.optionals featureCall.gaming.triforce.enable [ triforce ];
+      ++ lib.optionals featureCall.gaming.hookshot.enable [ hookshot ];
 
     programs = {
       gamemode.enable = featureCall.gaming.gamemode;

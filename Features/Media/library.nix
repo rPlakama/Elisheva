@@ -111,11 +111,26 @@ in
           preservation.system.directories = [ "/var/lib/luthesca" ];
           unifiedDNS.proxyServices.luthesca.port = luthescaPort;
         };
+
         services.luthesca = {
           enable = true;
           port = luthescaPort;
           openFirewall = false;
+
+          settings.library = {
+
+            Mangas = {
+              type = "manga";
+              path = "/media/literature/mangas/mangas";
+            };
+
+            Novels = {
+              type = "novel";
+              path = "/media/literature/novels";
+            };
+          };
         };
+
       })
       (lib.mkIf featureCall.library.ao3instance.enable {
         features = {

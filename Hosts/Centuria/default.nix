@@ -38,7 +38,7 @@
     gaming = {
       enable = true;
       gsr.enable = true;
-      triforce.enable = true;
+      hookshot.enable = true;
     };
     flatpak.enable = true;
     # qbit.enable = true;

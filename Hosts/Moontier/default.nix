@@ -44,25 +44,24 @@
     # minecraft-server.enable = true;
     library = {
       enable = true;
-      # stump.enable = true;
       suwayomi.enable = true;
       kavita.enable = true;
       ao3instance.enable = true;
+      luthesca.enable = true;
     };
     galleryDl = {
       enable = true;
       urls = [ "https://weebcentral.com/series/01J76XYH789EJ16X8EC7NB0EVK/Centuria" ];
     };
     rrstack.enable = true;
-    searxng.enable = true;
     qbit.enable = true;
     slskd.enable = true;
     homepage.enable = true;
     syncthing.enable = true;
     jellyfin.enable = true;
-    # unmanic.enable = true;
     navidrome.enable = true;
     forgejo.enable = true;
+    rtorrent.enable = true;
     localrevisor.enable = true;
 
     bots = {

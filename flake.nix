@@ -113,8 +113,11 @@
       };
     in
     {
-      packages.${system}.triforce =
-        (import nixpkgs { inherit system; }).callPackage ./pkgs/triforce.nix
+      packages.${system}.hookshot =
+        (import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        }).callPackage ./pkgs/hookshot.nix
           { };
 
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (
