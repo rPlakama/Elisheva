@@ -47,6 +47,7 @@
     art-toolchain.enable = true;
     benchtools.enable = true;
     bluetooth-injct.enable = true;
+    umbriel.enable = true;
 
     disko = {
       enable = true;
