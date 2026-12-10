@@ -61,7 +61,6 @@
     navidrome.enable = true;
     forgejo.enable = true;
     rtorrent.enable = true;
-    localrevisor.enable = true;
 
     bots = {
       enable = true;

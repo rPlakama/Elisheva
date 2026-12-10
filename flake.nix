@@ -50,7 +50,6 @@
     musika.url = "git+https://git.moontier.online/rPlakama/musika";
     luthesca.url = "git+https://git.moontier.online/rPlakama/Luthesca";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
-    localrevisor.url = "github:rPlakama/localRevisor";
 
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
@@ -117,7 +116,8 @@
         (import nixpkgs {
           inherit system;
           config.allowUnfree = true;
-        }).callPackage ./pkgs/hookshot.nix
+        }).callPackage
+          ./pkgs/hookshot.nix
           { };
 
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (
