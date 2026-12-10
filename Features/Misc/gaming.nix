@@ -9,6 +9,7 @@ let
   featureCall = config.features;
   user = config.core.user;
   gsrPkg = inputs.gsr-ui-nix.packages.${pkgs.stdenv.hostPlatform.system}.gpu-screen-recorder;
+  gsrUIPkg = inputs.gsr-ui-nix.packages.${pkgs.stdenv.hostPlatform.system}.gpu-screen-recorder-ui;
   gsrEnable = featureCall.gaming.gsr.enable;
 
   hookshot = pkgs.callPackage ../../pkgs/hookshot.nix { };
@@ -67,7 +68,10 @@ in
       gpu-screen-recorder = {
         package = gsrPkg;
         enable = gsrEnable;
-        ui.enable = true;
+        ui = {
+          enable = true;
+          package = gsrUIPkg;
+        };
       };
 
       steam = lib.mkIf featureCall.gaming.steam {

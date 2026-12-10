@@ -379,11 +379,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796831610,
-        "narHash": "sha256-HJH0SBF5V61iJM4l6Sr7QrzjmoxdPMWMluBZbKQ77Qo=",
+        "lastModified": 1796916302,
+        "narHash": "sha256-rJaggPk+CIUnBM19rIwdsal50WGYRLlybx4kACZsiUs=",
         "owner": "rPlakama",
         "repo": "gsr-ui-nix",
-        "rev": "7df815ffd160288c7f750ca1824cc0ee903bbad2",
+        "rev": "dfc2af7c5d71bcf46ce790a96499ea6b9aeda97f",
         "type": "github"
       },
       "original": {
@@ -580,11 +580,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1796702618,
-        "narHash": "sha256-Y0I0f/l0dhgGFjeWKWO1rL5IHOnA+IU0p6WCHrBKtQE=",
+        "lastModified": 1796906445,
+        "narHash": "sha256-/GppL9JXJdhHP3JA1KQK0qnmvjffHp1VTHdmoCGacAM=",
         "ref": "refs/heads/master",
-        "rev": "99cf052f2095113a60565739f7330053db4e29fb",
-        "revCount": 69,
+        "rev": "67b02ea0a2b5aa7781a4c372e753793482733f27",
+        "revCount": 70,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/Luthesca"
       },
@@ -599,11 +599,11 @@
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
-        "lastModified": 1796520621,
-        "narHash": "sha256-YOmEZQpTsUp8MzcNcds+AIy0PNESfpxJ63+/OXaB6ok=",
+        "lastModified": 1796912212,
+        "narHash": "sha256-XbvLnTZ2d4BifiRGgWrkVFaAwK7u7lXfJOlFbganU7g=",
         "ref": "refs/heads/master",
-        "rev": "68b2abe6a04193a5138f3fc6df74e15cbdbf1fae",
-        "revCount": 1040,
+        "rev": "1fca2c90e6a2c5257cd9a68eebb4dc4f31f4a8a6",
+        "revCount": 1056,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/musika"
       },

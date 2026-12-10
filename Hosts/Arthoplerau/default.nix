@@ -32,7 +32,7 @@
       enable = true;
       gsr.enable = true;
     };
-    eacv2.enable = true;
+    eacv2.enable = false;
     lanzaboote.enable = true;
     flatpak = {
       enable = true;
