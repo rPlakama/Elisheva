@@ -42,7 +42,7 @@ in
       qui = {
         secretFile = config.sops.secrets."qui/secret".path;
         group = lib.mkIf headless "media";
-        enable = headless;
+        enable = headless && featureCall.qbit.enable;
         settings = {
           port = 3000;
           host = "0.0.0.0";
