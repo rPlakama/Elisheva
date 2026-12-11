@@ -3,7 +3,6 @@
   config,
   pkgs,
   inputs,
-  pkgsM,
   ...
 }:
 let
@@ -11,14 +10,6 @@ let
   user = config.core.user;
   gpu = config.core.gpu;
   system = pkgs.stdenv.hostPlatform.system;
-
-  ollamaPkg =
-    if gpu.nvidia.enable then
-      pkgsM.ollama-cuda
-    else if gpu.amd then
-      pkgsM.ollama-rocm
-    else
-      pkgsM.ollama;
 
   llamaCppPkg =
     if gpu.nvidia.enable then
@@ -35,13 +26,12 @@ in
   };
 
   config = lib.mkIf featureCall.ia-tools.enable {
-    environment.systemPackages = [
-      ollamaPkg
-    ]
-    ++ lib.optionals featureCall.ia-tools.LocalInference.enable [
-      llamaCppPkg
-      pkgs.python3Packages.huggingface-hub
-    ];
+    environment.systemPackages =
+      [ ]
+      ++ lib.optionals featureCall.ia-tools.LocalInference.enable [
+        llamaCppPkg
+        pkgs.python3Packages.huggingface-hub
+      ];
 
     features.preservation.system.directories =
       lib.optionals featureCall.ia-tools.LocalInference.enable
