@@ -6,7 +6,10 @@
 
   core = {
     keyboardLayout = "us,br";
-    gpu.nvidia.enable = true;
+    gpu.nvidia = {
+      gpu-unlock = true;
+      enable = true;
+    };
     cpu.amd = true;
     sshRing = {
       receive = [
