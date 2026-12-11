@@ -7,7 +7,7 @@
   core = {
     keyboardLayout = "us,br";
     gpu.nvidia = {
-      gpu-unlock = true;
+      gpuUnlock = true;
       enable = true;
     };
     cpu.amd = true;
