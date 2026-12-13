@@ -23,12 +23,12 @@ let
 
   serviceTiers = {
     # Critical / latency-sensitive networking & DNS
-    blocky = {
+    pihole-ftl = {
       CPUWeight = 200;
       Nice = -5;
       IOWeight = 200;
-      MemoryHigh = "256M";
-      MemoryMax = "384M";
+      MemoryHigh = "512M";
+      MemoryMax = "768M";
     };
     nginx = {
       CPUWeight = 200;
@@ -202,9 +202,6 @@ in
       environment = dotnetWorkstationEnv;
     }))
     {
-      blocky.environment = {
-        GOMEMLIMIT = "224MiB";
-      };
       forgejo.environment = {
         GOMEMLIMIT = "320MiB";
       };
