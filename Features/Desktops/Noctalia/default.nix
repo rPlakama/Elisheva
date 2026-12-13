@@ -63,6 +63,9 @@ in
           }
           // lib.optionalAttrs featureCall.hyprland.enable {
             "hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
+          }
+          // lib.optionalAttrs featureCall.umbriel.enable {
+            "umbriel/noctaliaBinds.toml".source = ./noctaliaBinds.toml;
           };
 
         files.".local/state/noctalia/noctalia-inhibit.fish" = {

@@ -62,6 +62,11 @@
     forgejo.enable = true;
     rtorrent.enable = true;
 
+    ai-tools = {
+      enable = true;
+      localInference.llama.enable = true;
+    };
+
     bots = {
       enable = true;
       whatsapp-bot.enable = true;

@@ -56,7 +56,7 @@ digraph cross_talk {
     disko [label = "disko"];
     gaming [label = "gaming"];
     homepage [label = "homepage"];
-    ia_tools [label = "ia-tools"];
+    ai_tools [label = "ai-tools"];
     minecraft [label = "minecraft-server"];
     neovim [label = "neovim\n(hjem)"];
     syncthing [label = "syncthing"];
@@ -130,7 +130,7 @@ digraph cross_talk {
   gaming -> preservation [label = "home: .steam, Games", color = "#1971c2"];
   homepage -> unifiedDNS [label = "dashboard:8082\n+ reads proxyServices", color = "#2f9e44"];
   homepage -> unifiedDNS [label = "assert: needs unifiedDNS", color = "#c92a2a", style = "dashed"];
-  ia_tools -> preservation [label = "home: .ollama", color = "#1971c2"];
+  ai_tools -> preservation [label = "home: .ollama", color = "#1971c2"];
   syncthing -> preservation [label = "/var/lib/syncthing", color = "#1971c2"];
   syncthing -> unifiedDNS [label = "syncthing:8384", color = "#2f9e44"];
   qbit -> mediaPermissions [label = "enable (headless)", color = "#e8590c"];
@@ -172,7 +172,7 @@ digraph cross_talk {
   arthoplerau -> gaming [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> qbit [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> virtualization [label = "", color = "#5c7cfa", style = "dotted"];
-  arthoplerau -> ia_tools [label = "", color = "#5c7cfa", style = "dotted"];
+  arthoplerau -> ai_tools [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> disko [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> neovim [label = "", color = "#5c7cfa", style = "dotted"];
 

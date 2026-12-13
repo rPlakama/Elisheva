@@ -23,7 +23,10 @@
   };
 
   features = {
-    desktop.output.vrr.enable = true;
+    desktop.output = {
+      vrr.enable = true;
+      scale = 1.2;
+    };
     noctalia.enable = true;
     hyprland.enable = true;
     niri.enable = true;
@@ -38,15 +41,20 @@
       enable = true;
       packages = [
         "com.epicgames.launcher"
+        "org.vinegarhq.Sober"
       ];
     };
 
     syncthing.enable = true;
     virtualization.enable = true;
-    ia-tools.enable = true;
+
+    ai-tools = {
+      enable = true;
+      externalInference.enable = true;
+    };
+
     art-toolchain.enable = true;
     benchtools.enable = true;
-    bluetooth-injct.enable = true;
     umbriel.enable = true;
 
     disko = {

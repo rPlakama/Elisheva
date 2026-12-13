@@ -26,6 +26,9 @@ in
       }
       // lib.optionalAttrs featureCall.hyprland.enable {
         "hypr/dmsBinds.lua".source = ./dmsBinds.lua;
+      }
+      // lib.optionalAttrs featureCall.umbriel.enable {
+        "umbriel/dmsBinds.toml".source = ./dmsBinds.toml;
       };
 
     programs.dms-shell = {

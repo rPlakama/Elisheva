@@ -23,6 +23,13 @@
   features = {
     virtualization.enable = true;
     sunshine.enable = true;
+    ai-tools = {
+      externalInference.enable = true;
+      localInference = {
+        llama.enable = false;
+        strata.enable = true;
+      };
+    };
 
     disko = {
       enable = true;
@@ -46,10 +53,6 @@
       MSIB550Board = true;
     };
     syncthing.enable = true;
-    ia-tools = {
-      enable = true;
-      LocalInference.enable = true;
-    };
     art-toolchain.enable = true;
     benchtools.enable = true;
     coolercontrol.enable = true;

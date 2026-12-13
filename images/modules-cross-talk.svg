@@ -448,15 +448,15 @@
 <polygon fill="#c92a2a" stroke="#c92a2a" points="887.01,-1077.02 894.32,-1075.78 887.83,-1072.19 887.01,-1077.02"/>
 <text xml:space="preserve" text-anchor="middle" x="754" y="-793.28" font-family="sans-serif" font-size="9.00" fill="#adb5bd">assert: needs unifiedDNS</text>
 </g>
-<!-- ia_tools -->
+<!-- ai_tools -->
 <g id="node19" class="node">
-<title>ia_tools</title>
+<title>ai_tools</title>
 <path fill="#1c2430" stroke="#4dabf7" d="M618.75,-304.83C618.75,-304.83 586.25,-304.83 586.25,-304.83 580.25,-304.83 574.25,-298.83 574.25,-292.83 574.25,-292.83 574.25,-280.83 574.25,-280.83 574.25,-274.83 580.25,-268.83 586.25,-268.83 586.25,-268.83 618.75,-268.83 618.75,-268.83 624.75,-268.83 630.75,-274.83 630.75,-280.83 630.75,-280.83 630.75,-292.83 630.75,-292.83 630.75,-298.83 624.75,-304.83 618.75,-304.83"/>
-<text xml:space="preserve" text-anchor="middle" x="602.5" y="-283.13" font-family="sans-serif" font-size="11.00" fill="#e9ecef">ia&#45;tools</text>
+<text xml:space="preserve" text-anchor="middle" x="602.5" y="-283.13" font-family="sans-serif" font-size="11.00" fill="#e9ecef">ai&#45;tools</text>
 </g>
-<!-- ia_tools&#45;&gt;preservation -->
+<!-- ai_tools&#45;&gt;preservation -->
 <g id="edge38" class="edge">
-<title>ia_tools&#45;&gt;preservation</title>
+<title>ai_tools&#45;&gt;preservation</title>
 <path fill="none" stroke="#1971c2" d="M630.98,-292.18C645.32,-296.14 662.32,-302.82 674.38,-313.83 682.04,-320.84 675.97,-329.09 684.62,-334.83 749.6,-377.88 962.84,-323.82 1034.88,-353.58 1066.44,-366.62 1076.82,-374.3 1092.12,-404.83 1150.41,-521.1 1152.65,-940.89 1152.2,-1051.15"/>
 <polygon fill="#1971c2" stroke="#1971c2" points="1149.75,-1050.89 1152.17,-1057.9 1154.65,-1050.91 1149.75,-1050.89"/>
 <text xml:space="preserve" text-anchor="middle" x="934.12" y="-356.28" font-family="sans-serif" font-size="9.00" fill="#adb5bd">home: .ollama</text>
@@ -765,9 +765,9 @@
 <path fill="none" stroke="#5c7cfa" stroke-dasharray="1,5" d="M317,-506.29C383.03,-505.48 505.25,-504 565.71,-503.27"/>
 <polygon fill="#5c7cfa" stroke="#5c7cfa" points="565.69,-505.72 572.66,-503.18 565.63,-500.82 565.69,-505.72"/>
 </g>
-<!-- arthoplerau&#45;&gt;ia_tools -->
+<!-- arthoplerau&#45;&gt;ai_tools -->
 <g id="edge76" class="edge">
-<title>arthoplerau&#45;&gt;ia_tools</title>
+<title>arthoplerau&#45;&gt;ai_tools</title>
 <path fill="none" stroke="#5c7cfa" stroke-dasharray="1,5" d="M283.31,-488.39C303.03,-457.02 347.21,-393.15 400.38,-356.83 452.07,-321.51 523.37,-302.29 565.73,-293.32"/>
 <polygon fill="#5c7cfa" stroke="#5c7cfa" points="566.21,-295.73 572.57,-291.92 565.22,-290.93 566.21,-295.73"/>
 </g>

@@ -112,13 +112,23 @@
       };
     in
     {
-      packages.${system}.hookshot =
-        (import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        }).callPackage
-          ./pkgs/hookshot.nix
-          { };
+      packages.${system} = {
+        hookshot =
+          (import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          }).callPackage
+            ./pkgs/hookshot.nix
+            { };
+
+        strata =
+          (import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          }).callPackage
+            ./pkgs/strata.nix
+            { };
+      };
 
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (
         hostname:

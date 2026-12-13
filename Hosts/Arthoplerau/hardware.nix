@@ -29,7 +29,7 @@
     kernelParams = lib.optionals (!config.features.eacv2._isSpecialisation) [
       "iommu=pt"
       "acpi_enforce_resources=lax"
-    ];
+    ]; # Those shall be in eacv2
 
     extraModprobeConfig = "options rtw89_core disable_ps_mode=1";
   };

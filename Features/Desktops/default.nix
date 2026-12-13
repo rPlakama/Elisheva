@@ -23,6 +23,11 @@ in {
       description = "Primary monitor output name";
     };
     vrr.enable = lib.mkEnableOption "Variable Refresh Rate (Adaptive Sync) on monitors that support it";
+    scale = lib.mkOption {
+      type = lib.types.nullOr lib.types.float;
+      default = null;
+      description = "Primary monitor scale factor";
+    };
   };
 
   config = {
