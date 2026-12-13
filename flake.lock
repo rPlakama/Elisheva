@@ -562,11 +562,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797131590,
-        "narHash": "sha256-s5cFE116a2IrJ3YjDDOVPf0qajSAklg9Wk3HLGk/ZsA=",
+        "lastModified": 1797132452,
+        "narHash": "sha256-IxnWrf1DTeQwE5SfIFS2F5l9p9XoqjZ5+1ePD9uVYDQ=",
         "ref": "refs/heads/master",
-        "rev": "0456b30b69ac1daed084e83d88f6f6c1bce36f2c",
-        "revCount": 89,
+        "rev": "113e54413ccd9060c17e48dbfbabc63f9977b311",
+        "revCount": 90,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/Luthesca"
       },
