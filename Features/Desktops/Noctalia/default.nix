@@ -45,6 +45,75 @@ in
     features.graphicalPkgs.foot.theme = [
       "include=/home/${user}/.config/foot/themes/noctalia"
     ];
+
+    features.umbriel.settings = mkIf featureCall.umbriel.enable {
+      window_rule = [
+        {
+          match = {
+            app_id = "^foot$";
+            title = "^btop-systemd-inhibit$";
+          };
+          default_focused = true;
+          default_scrolling_extent = 0.6;
+        }
+      ];
+
+      layer_rule = [
+        {
+          match.namespace = ''^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'';
+          blur = true;
+          blur_ignore_alpha = 0.4;
+          blur_popups = true;
+        }
+        {
+          match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
+          blur_optimized = false;
+        }
+      ];
+
+      keybinds = {
+        "Ctrl+Alt+A" = {
+          action = "spawn noctalia msg panel-toggle control-center";
+          repeat = false;
+        };
+        "Ctrl+Alt+S" = {
+          action = "spawn noctalia msg panel-toggle session";
+          repeat = false;
+        };
+        "Ctrl+Alt+W" = {
+          action = "spawn noctalia msg panel-toggle wallpaper";
+          repeat = false;
+        };
+        "Ctrl+Alt+D" = {
+          action = "spawn noctalia msg wallpaper-random";
+          repeat = false;
+        };
+        "Ctrl+Alt+Q" = {
+          action = "spawn noctalia msg power-cycle";
+          repeat = false;
+        };
+        "Mod+Space" = {
+          action = "spawn noctalia msg panel-toggle launcher";
+          repeat = false;
+        };
+        "Mod+V" = {
+          action = "spawn noctalia msg panel-toggle clipboard";
+          repeat = false;
+        };
+        "Print" = {
+          action = "spawn noctalia msg screenshot-region";
+          repeat = false;
+        };
+        "XF86MonBrightnessUp" = {
+          action = "spawn noctalia msg brightness-up";
+          allow_when_locked = true;
+        };
+        "XF86MonBrightnessDown" = {
+          action = "spawn noctalia msg brightness-down";
+          allow_when_locked = true;
+        };
+      };
+    };
     # Hjem block starts --
     hjem = {
       extraModules = [
@@ -63,9 +132,6 @@ in
           }
           // lib.optionalAttrs featureCall.hyprland.enable {
             "hypr/noctaliaBinds.lua".source = ./noctaliaBinds.lua;
-          }
-          // lib.optionalAttrs featureCall.umbriel.enable {
-            "umbriel/noctaliaBinds.toml".source = ./noctaliaBinds.toml;
           };
 
         files.".local/state/noctalia/noctalia-inhibit.fish" = {
