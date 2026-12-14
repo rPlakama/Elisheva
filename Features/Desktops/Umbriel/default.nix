@@ -53,6 +53,7 @@ in
       ];
 
       programs.umbriel.enable = true;
+      programs.xwayland.enable = true;
 
       hjem.users.${user}.programs.umbriel = {
         enable = true;

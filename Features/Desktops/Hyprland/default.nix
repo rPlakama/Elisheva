@@ -17,6 +17,7 @@ let
   keyboardLayout = config.core.keyboardLayout;
   outputCfg = featureCall.desktop.output;
 
+  scaleValue = if outputCfg.scale != null then toString outputCfg.scale else "1";
   vrrValue = if outputCfg.vrr.enable then "1" else "0";
   dmsImport = optionalString featureCall.dms-shell.enable ''require("dmsBinds")'';
   noctaliaImport = optionalString featureCall.noctalia.enable ''require("noctaliaBinds")'';
@@ -50,8 +51,8 @@ in
 
         "hypr/monitors.lua".text =
           builtins.replaceStrings
-            [ "@monitor@" "@vrr@" ]
-            [ outputCfg.monitor vrrValue ]
+            [ "@monitor@" "@scale@" "@vrr@" ]
+            [ outputCfg.monitor scaleValue vrrValue ]
             (builtins.readFile ./monitors.lua);
 
         "hypr/input.lua".text =

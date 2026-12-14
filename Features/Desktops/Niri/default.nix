@@ -26,6 +26,7 @@ let
 
   outputBlock = ''
     output "${outputCfg.monitor}" {
+    ${optionalString (outputCfg.scale != null) "    scale ${toString outputCfg.scale}"}
     ${optionalString outputCfg.vrr.enable "    variable-refresh-rate"}
     }
   '';

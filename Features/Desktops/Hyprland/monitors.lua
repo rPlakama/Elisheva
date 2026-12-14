@@ -4,7 +4,7 @@ hl.monitor({
 	output = "@monitor@",
 	mode = "preferred",
 	position = "auto",
-	scale = 1.2,
+	scale = tonumber("@scale@") or 1,
 	vrr = tonumber("@vrr@") or 0,
 })
 

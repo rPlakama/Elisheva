@@ -25,7 +25,7 @@
   features = {
     desktop.output = {
       vrr.enable = true;
-      scale = 1.2;
+      scale = 1.25;
     };
     noctalia.enable = true;
     hyprland.enable = true;

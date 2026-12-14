@@ -2,15 +2,17 @@
 @includes@
 
 # System - General
+# mod_key is omitted so Umbriel uses Super natively and Alt when nested (matching Niri)
 [general]
 show_cheatsheet = false
-mod_key = "Super"
+xwayland_native_resolution = true
 
 # Cursor & Input
 [input.cursor]
 theme = "@cursorTheme@"
 size = @cursorSize@
 follows_focus = true
+warp_on_open = true
 
 [input.keyboard]
 layout = "@keyboardLayout@"
@@ -36,7 +38,9 @@ back_and_forth = true
 
 # Appearance & Layout
 [appearance]
+prefer_no_csd = true
 border_width = 0
+corner_radius = 0
 
 [appearance.title_bar]
 mode = "off"
@@ -46,6 +50,8 @@ enabled = true
 passes = 5
 radius = 2
 noise = 0.03
+brightness = 1.0
+contrast = 1.0
 saturation = 1.6
 
 [appearance.shadow]
@@ -56,11 +62,19 @@ softness = 10
 
 [appearance.tab_bar]
 style = "indicator"
+position = "left"
+height = 4
 hide_when_single = true
+
+[overview]
+background_blur = false
 
 [colors]
 backdrop = "#080808ff"
 shadow = "#00000070"
+
+[colors.overview]
+background_tint = "#080808ff"
 
 [layout]
 mode = "scrolling"
@@ -76,6 +90,7 @@ bottom = 0
 [layout.scrolling]
 default_extent_fraction = 0.333333
 center_focused = "never"
+center_underfull_strip = false
 
 # Output
 @output@
