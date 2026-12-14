@@ -4,6 +4,16 @@ match.title = "^btop-systemd-inhibit$"
 default_focused = true
 default_scrolling_extent = 0.6
 
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
 [keybinds]
 "Ctrl+Alt+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Ctrl+Alt+S" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
