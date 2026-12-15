@@ -67,14 +67,29 @@ let
       ];
     };
   };
+  urlEntryType = lib.types.either lib.types.str (
+    lib.types.submodule {
+      options = {
+        url = lib.mkOption {
+          type = lib.types.str;
+          description = "Manga URL to download";
+        };
+        lang = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Optional language override for this URL (e.g. \"en\", \"pt-br\")";
+        };
+      };
+    }
+  );
 in
 {
   options.features.galleryDl = {
     enable = lib.mkEnableOption "gallery-dl manga downloader (Direct connection with stealth/slow intervals)";
     urls = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ "" ];
-      description = "List of manga URLs to download daily";
+      type = lib.types.listOf urlEntryType;
+      default = [ ];
+      description = "List of manga URLs (or { url, lang } attrsets) to download daily";
     };
   };
 
@@ -95,9 +110,19 @@ in
         Type = "oneshot";
         User = user;
         ExecStart = pkgs.writeShellScript "gallery-dl-run" ''
-          ${pkgs.gallery-dl}/bin/gallery-dl \
-            --config /home/${user}/.config/gallery-dl/config.json \
-            ${lib.concatMapStringsSep " \\\n            " (url: "\"${url}\"") cfg.urls}
+          status=0
+          ${lib.concatMapStringsSep "\n" (
+            entry:
+            let
+              url = if builtins.isString entry then entry else entry.url;
+              lang = if builtins.isString entry then null else entry.lang;
+              langArgs = lib.optionalString (
+                lang != null
+              ) " -o extractor.mangafire.lang=${lib.escapeShellArg lang} -o extractor.lang=${lib.escapeShellArg lang}";
+            in
+            "${pkgs.gallery-dl}/bin/gallery-dl --config /home/${user}/.config/gallery-dl/config.json${langArgs} ${lib.escapeShellArg url} || status=1"
+          ) cfg.urls}
+          exit $status
         '';
         StandardOutput = "journal";
         StandardError = "journal";

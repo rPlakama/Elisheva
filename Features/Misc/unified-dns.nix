@@ -21,10 +21,6 @@ let
       description = "HaGeZi Multi PRO++ - comprehensive ads, trackers, telemetry & malware";
     }
     {
-      url = "https://big.oisd.nl/";
-      description = "OISD Big - low-false-positive ads, trackers & malware";
-    }
-    {
       url = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt";
       description = "AdGuard DNS filter (official ABP)";
     }
@@ -65,10 +61,6 @@ let
     {
       url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt";
       description = "HaGeZi Pop-Up Ads - aggressive & malicious pop-ups";
-    }
-    {
-      url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt";
-      description = "HaGeZi Most Abused TLDs (Pi-hole safe)";
     }
     {
       url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/hoster.txt";
@@ -267,7 +259,9 @@ in
             listeningMode = "ALL";
             expandHosts = true;
             CNAMEdeepInspect = true;
-            blockESNI = true;
+            # Leave ESNI/ECH alone: stripping HTTPS records breaks some
+            # payment/3-D Secure pages that rely on them.
+            blockESNI = false;
             blocking = {
               active = true;
               mode = "NULL";
@@ -298,8 +292,8 @@ in
             upstreams = [
               "1.1.1.1"
               "1.0.0.1"
-              "9.9.9.9"
-              "149.112.112.112"
+              "8.8.8.8"
+              "8.8.4.4"
             ];
           };
           database = {

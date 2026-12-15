@@ -48,7 +48,10 @@
     galleryDl = {
       enable = true;
       urls = [
-        "https://mangafire.to/title/n35mk-sensou-kyoushitsu"
+        {
+          url = "https://mangafire.to/title/n35mk-sensou-kyoushitsu";
+          lang = "en";
+        }
         "https://weebcentral.com/series/01J76XYH789EJ16X8EC7NB0EVK/Centuria"
       ];
     };
