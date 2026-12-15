@@ -14,7 +14,7 @@
   ];
 
   core = {
-    ip = "192.168.0.160";
+    ip = "192.168.0.196";
     domain = "moontier.online";
     gpu.intel = {
       enable = true;
