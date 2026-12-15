@@ -41,17 +41,16 @@
       tailscaleIP = "100.67.254.80";
     };
 
-    # minecraft-server.enable = true;
     library = {
       enable = true;
-      suwayomi.enable = true;
-      kavita.enable = true;
-      ao3instance.enable = true;
       luthesca.enable = true;
     };
     galleryDl = {
       enable = true;
-      urls = [ "https://weebcentral.com/series/01J76XYH789EJ16X8EC7NB0EVK/Centuria" ];
+      urls = [
+        "https://mangafire.to/title/n35mk-sensou-kyoushitsu"
+        "https://weebcentral.com/series/01J76XYH789EJ16X8EC7NB0EVK/Centuria"
+      ];
     };
     rrstack.enable = true;
     slskd.enable = true;
