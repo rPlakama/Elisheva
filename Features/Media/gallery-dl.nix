@@ -13,6 +13,11 @@ let
     extractor = {
       base-directory = downloadPath;
       archive = "${downloadPath}/.archive.sqlite3";
+      directory = [
+        "{manga}"
+        "Chapter {chapter:>03}{chapter_minor}"
+      ];
+      filename = "{page:>03}.{extension}";
       rate = "1.5M";
 
       sleep = "2.0-4.5";
@@ -46,13 +51,6 @@ let
       ];
       mangafire = {
         lang = "pt-br";
-      };
-      weebcentral = {
-        directory = [
-          "{manga}"
-          "Chapter {chapter:>03}{chapter_minor}"
-        ];
-        filename = "{page:>03}.{extension}";
       };
     };
     downloader = {
