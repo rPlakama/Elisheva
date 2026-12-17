@@ -7,6 +7,7 @@
 let
   featureCall = config.features;
   luthescaPort = 8123;
+  libretranslatePort = 5633;
 in
 {
   imports = [
@@ -18,7 +19,7 @@ in
     enable = lib.mkEnableOption "Library Master Switch";
     downloadPath = lib.mkOption {
       type = lib.types.str;
-      default = "/media/literature/mangas";
+      default = "/media/literature";
       description = "Download path for library downloads";
     };
     luthesca.enable = lib.mkEnableOption "Luthesca, a personal Library.";
@@ -37,25 +38,34 @@ in
           unifiedDNS.proxyServices.luthesca.port = luthescaPort;
         };
 
-        services.luthesca = {
-          enable = true;
-          port = luthescaPort;
-          openFirewall = false;
+        services = {
+          libretranslate = {
+            enable = true;
+            port = libretranslatePort;
+            disableWebUI = true;
+            updateModels = true;
+            extraArgs.load-only = "zh,en";
+          };
 
-          settings.library = {
+          luthesca = {
+            enable = true;
+            port = luthescaPort;
+            openFirewall = false;
 
-            Mangas = {
-              type = "manga";
-              path = "/media/literature/mangas/mangas";
-            };
+            settings.library = {
 
-            Novels = {
-              type = "novel";
-              path = "/media/literature/novels";
+              Mangas = {
+                type = "manga";
+                path = "/media/literature/mangas/mangas";
+              };
+
+              Novels = {
+                type = "novel";
+                path = "/media/literature/novels";
+              };
             };
           };
         };
-
       })
     ]
   );
