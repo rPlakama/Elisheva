@@ -186,6 +186,7 @@ in
                   "luciole"
                   "foot"
                   "gtk3"
+                  "btop"
                   "gtk4"
                   "qt"
                 ];
