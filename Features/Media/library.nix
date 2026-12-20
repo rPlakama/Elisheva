@@ -44,7 +44,7 @@ in
             port = libretranslatePort;
             disableWebUI = true;
             updateModels = true;
-            extraArgs.load-only = "zh,en";
+            extraArgs.load-only = "zh,en,pt";
           };
 
           luthesca = {
@@ -57,6 +57,11 @@ in
               Mangas = {
                 type = "manga";
                 path = "/media/literature/mangas/mangas";
+              };
+
+              Doujishin = {
+                type = "manga";
+                path = "/media/literature/doujishin";
               };
 
               Novels = {
