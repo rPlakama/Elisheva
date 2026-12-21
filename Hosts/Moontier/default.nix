@@ -39,6 +39,7 @@
       enable = true;
       gateway = "192.168.0.1";
       tailscaleIP = "100.67.254.80";
+      tailnetDomain = "tail932db6.ts.net";
     };
 
     library = {
@@ -63,11 +64,8 @@
     navidrome.enable = true;
     forgejo.enable = true;
     rtorrent.enable = true;
-
-    ai-tools = {
-      enable = true;
-      localInference.llama.enable = true;
-    };
+    sillytarven.enable = true;
+    ai-tools.enable = true;
 
     bots = {
       enable = true;

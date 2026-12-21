@@ -110,6 +110,11 @@
         inherit system;
         config.allowUnfree = true;
       };
+
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     in
     {
       packages.${system} = {
@@ -121,6 +126,14 @@
             ./pkgs/hookshot.nix
             { };
 
+        sillytarven =
+          (import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          }).callPackage
+            ./pkgs/sillytarven.nix
+            { };
+
         strata =
           (import nixpkgs {
             inherit system;
@@ -128,6 +141,10 @@
           }).callPackage
             ./pkgs/strata.nix
             { };
+
+        atomic-chat = pkgs.callPackage ./pkgs/atomic-chat.nix { };
+        atomic-chat-nvidia = pkgs.callPackage ./pkgs/atomic-chat.nix { variant = "nvidia"; };
+        atomic-chat-rocm = pkgs.callPackage ./pkgs/atomic-chat.nix { variant = "rocm"; };
       };
 
       nixosConfigurations = nixpkgs.lib.genAttrs hostNames (

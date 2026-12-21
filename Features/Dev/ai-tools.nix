@@ -18,7 +18,15 @@ let
     else
       inputs.llama-cpp.packages.${system}.default;
 
-  strataPkg = pkgs.callPackage ../../pkgs/strata.nix { };
+  atomicChatPkg = pkgs.callPackage ../../pkgs/atomic-chat.nix {
+    variant =
+      if gpu.nvidia.enable then
+        "nvidia"
+      else if gpu.amd then
+        "rocm"
+      else
+        "default";
+  };
 in
 {
   options.features.ai-tools = {
@@ -26,7 +34,7 @@ in
     externalInference.enable = lib.mkEnableOption "External Inference";
     localInference = {
       llama.enable = lib.mkEnableOption "llama.cpp and the Hugging Face CLI";
-      strata.enable = lib.mkEnableOption "Strata, a local AI app with its own inference engine";
+      atomicChat.enable = lib.mkEnableOption "Atomic Chat, a local AI app and inference engine for agents";
     };
   };
 
@@ -34,10 +42,10 @@ in
     environment.systemPackages =
       lib.optionals featureCall.ai-tools.localInference.llama.enable [
         llamaCppPkg
-        pkgs.python3Packages.huggingface-hub
+        pkgs.ollama
       ]
-      ++ lib.optionals featureCall.ai-tools.localInference.strata.enable [
-        strataPkg
+      ++ lib.optionals featureCall.ai-tools.localInference.atomicChat.enable [
+        atomicChatPkg
       ]
       ++ lib.optionals featureCall.ai-tools.externalInference.enable (
         with inputs.llm-agents.packages.${system};

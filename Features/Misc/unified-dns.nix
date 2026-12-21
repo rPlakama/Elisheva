@@ -189,15 +189,28 @@ in
       description = "Tailscale IP of this machine for DNS records";
     };
 
+    tailnetDomain = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "Tailscale MagicDNS domain (e.g. tailXXXX.ts.net) forwarded to 100.100.100.100";
+    };
+
+    allowedIPs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [
+        "192.168.1.0/24"
+        "192.168.0.0/24"
+        "100.64.0.0/10"
+        "127.0.0.1"
+      ];
+      description = "Allowed IP addresses and CIDR ranges for local and Tailscale access";
+    };
+
     accessControl = lib.mkOption {
       type = lib.types.str;
-      default = ''
-        allow 192.168.1.0/24;
-        allow 192.168.0.0/24;
-        allow 100.64.0.0/10;
-        allow 127.0.0.1;
-        deny all;
-      '';
+      default =
+        lib.concatMapStringsSep "\n" (ip: "allow ${ip};") featureCall.unifiedDNS.allowedIPs
+        + "\ndeny all;\n";
       description = "Nginx access-control block applied to every proxied virtual host";
     };
   };
@@ -226,19 +239,20 @@ in
 
     services.tailscale.extraSetFlags = [ "--accept-dns=false" ];
 
-    networking.firewall = {
-      trustedInterfaces = [ "tailscale0" ];
-      allowedTCPPorts = [
-        80
-        443
-      ];
+    networking = {
+      nameservers = [ "127.0.0.1" ];
+      networkmanager.dns = "none";
+      firewall = {
+        trustedInterfaces = [ "tailscale0" ];
+        allowedTCPPorts = [
+          80
+          443
+        ];
+      };
     };
 
     services = {
-      resolved.settings.Resolve = {
-        DNSStubListener = "no";
-        MulticastDNS = lib.mkDefault (if config.core.headless then "no" else "yes");
-      };
+      resolved.enable = lib.mkForce false;
 
       pihole-ftl = {
         enable = true;
@@ -300,6 +314,11 @@ in
             maxDBdays = 30;
             DBinterval = 60;
             useWAL = true;
+          };
+          misc = lib.mkIf (featureCall.unifiedDNS.tailnetDomain != null) {
+            dnsmasq_lines = [
+              "server=/${featureCall.unifiedDNS.tailnetDomain}/100.100.100.100"
+            ];
           };
           ntp = {
             ipv4.active = false;

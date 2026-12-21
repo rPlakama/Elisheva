@@ -24,10 +24,10 @@
     virtualization.enable = true;
     sunshine.enable = true;
     ai-tools = {
+      enable = true;
       externalInference.enable = true;
       localInference = {
-        llama.enable = false;
-        strata.enable = true;
+        llama.enable = true;
       };
     };
 
