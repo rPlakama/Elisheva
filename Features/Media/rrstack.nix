@@ -8,11 +8,6 @@ let
   featureCall = config.features;
 
   mediaServicesWithPermissions = {
-    jackett = {
-      port = 9117;
-      icon = "sh-jackett";
-      description = "Torrent indexer aggregator";
-    };
     sonarr = {
       port = 8989;
       icon = "si-sonarr";
@@ -50,7 +45,7 @@ let
 in
 {
   options.features.rrstack = {
-    enable = lib.mkEnableOption "*-rr stack (Sonarr, Radarr, Jackett, Prowlarr)";
+    enable = lib.mkEnableOption "*-rr stack (Sonarr, Radarr, Prowlarr)";
     lidarr.enable = lib.mkEnableOption "Lidarr music management";
   };
 

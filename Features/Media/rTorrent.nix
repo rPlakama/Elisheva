@@ -10,7 +10,6 @@ let
   rpcSocket = config.services.rtorrent.rpcSocket;
   peerPort = 51413; # BitTorrent peers; the SCGI endpoint is a Unix socket.
   rpcHttpPort = 9334; # Loopback HTTP/XML-RPC bridge for Sonarr and friends.
-  rutorrent = 9335;
 
   rpcBridgeDir = pkgs.writeTextDir "index.php" ''
     <?php
@@ -67,6 +66,14 @@ let
     }
     echo $rawBody;
   '';
+
+  rpcHandler = ''
+    handle /RPC2 {
+      root * ${rpcBridgeDir}
+      rewrite * /index.php
+      php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
+    }
+  '';
 in
 
 {
@@ -81,8 +88,18 @@ in
         "/var/lib/rutorrent"
       ];
       unifiedDNS.proxyServices = {
-        rtorrent.port = rpcHttpPort;
-        rutorrent.port = rutorrent;
+        rtorrent = {
+          description = "rTorrent XML-RPC endpoint";
+          extraConfig = rpcHandler;
+        };
+        rutorrent = {
+          description = "rTorrent web UI";
+          extraConfig = ''
+            root * ${config.services.rutorrent.dataDir}
+            php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
+            file_server
+          '';
+        };
       };
     };
 
@@ -115,25 +132,9 @@ in
 
     services.caddy = {
       enable = true;
-      virtualHosts = {
-        "http://:${toString rpcHttpPort}" = {
-          listenAddresses = [ "127.0.0.1" ];
-          extraConfig = ''
-            handle /RPC2 {
-              root * ${rpcBridgeDir}
-              rewrite * /index.php
-              php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
-            }
-          '';
-        };
-        "http://:${toString rutorrent}" = {
-          listenAddresses = [ "127.0.0.1" ];
-          extraConfig = ''
-            root * ${config.services.rutorrent.dataDir}
-            php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
-            file_server
-          '';
-        };
+      virtualHosts."http://:${toString rpcHttpPort}" = {
+        listenAddresses = [ "127.0.0.1" ];
+        extraConfig = rpcHandler;
       };
     };
   };

@@ -42,6 +42,7 @@ in
         [
           inputs.helium-browser.packages.${system}.default
           inputs.musika.packages.${system}.default
+          inputs.zapfast.packages.${pkgs.system}.default
           qbittorrent
           vesktop
           telegram-desktop

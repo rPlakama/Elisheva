@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -18,7 +19,6 @@ let
     "sonarr"
     "radarr"
     "prowlarr"
-    "jackett"
   ];
 
   serviceTiers = {
@@ -89,11 +89,6 @@ let
       IOWeight = 25;
     };
     radarr = {
-      CPUWeight = 40;
-      Nice = 10;
-      IOWeight = 25;
-    };
-    jackett = {
       CPUWeight = 40;
       Nice = 10;
       IOWeight = 25;
@@ -192,6 +187,31 @@ in
     "fs.aio-max-nr" = 1048576;
   };
 
+  systemd.network = {
+    wait-online.anyInterface = true;
+
+    links."10-enp2s0" = {
+      matchConfig.OriginalName = "enp2s0";
+      linkConfig = {
+        RxBufferSize = 4096;
+        TxBufferSize = 4096;
+        GenericReceiveOffload = true;
+      };
+    };
+
+    networks."10-enp2s0" = {
+      matchConfig.Name = "enp2s0";
+      address = [ "${config.core.ip}/24" ];
+      gateway = [ config.features.unifiedDNS.gateway ];
+      dns = [ "127.0.0.1" ];
+      networkConfig = {
+        DHCP = "no";
+        IPv6AcceptRA = true;
+      };
+      linkConfig.RequiredForOnline = "routable";
+    };
+  };
+
   systemd.services = lib.mkMerge [
     (lib.mapAttrs (
       _: tierCfg: {
@@ -215,7 +235,6 @@ in
           RemainAfterExit = true;
           ExecStart = [
             "-${pkgs.ethtool}/bin/ethtool -K enp2s0 rx-udp-gro-forwarding on rx-gro-list off"
-            "-${pkgs.ethtool}/bin/ethtool -G enp2s0 rx 4096 tx 4096"
           ];
         };
       };

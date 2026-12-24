@@ -25,6 +25,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zapfast.url = "github:crmne/zapfast";
     llm-agents.url = "github:numtide/llm-agents.nix";
     helium-browser.url = "github:schembriaiden/helium-browser-nix-flake";
     umbriel.url = "git+https://github.com/noctalia-dev/umbriel";

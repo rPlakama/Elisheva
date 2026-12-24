@@ -45,6 +45,8 @@ in
         };
       };
 
+      networking.nftables.enable = lib.mkDefault true;
+
       services = {
         bpftune.enable = lib.mkDefault true;
         earlyoom = {

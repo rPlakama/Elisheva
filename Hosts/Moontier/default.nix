@@ -16,6 +16,7 @@
   core = {
     ip = "192.168.0.196";
     domain = "moontier.online";
+    zram.algorithm = "zstd";
     gpu.intel = {
       enable = true;
       isLegacy = false;

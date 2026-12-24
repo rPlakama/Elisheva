@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   user = config.core.user;
   headless = config.core.headless;
@@ -9,10 +9,14 @@ in
     rtkit.enable = !headless;
   };
 
-  networking.networkmanager.enable = true;
+  networking = {
+    networkmanager.enable = !headless;
+    useNetworkd = headless;
+    useDHCP = lib.mkIf headless (lib.mkDefault false);
+  };
 
   users.users.${user} = {
-    extraGroups = [ "networkmanager" ];
+    extraGroups = lib.optional (!headless) "networkmanager";
   };
 
   programs = {

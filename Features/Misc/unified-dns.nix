@@ -10,6 +10,7 @@ let
   currentIP = config.core.ip;
 
   portOf = svc: if builtins.isInt svc then svc else svc.port;
+  extraConfigOf = svc: if builtins.isInt svc then "" else svc.extraConfig;
 
   mkDnsRecords =
     ip: lib.mapAttrsToList (name: _: "${ip} ${name}.${domain}") featureCall.unifiedDNS.proxyServices;
@@ -156,8 +157,14 @@ in
           (lib.types.submodule {
             options = {
               port = lib.mkOption {
-                type = lib.types.port;
-                description = "Service port";
+                type = lib.types.nullOr lib.types.port;
+                default = null;
+                description = "Service port (null if handled directly via extraConfig)";
+              };
+              extraConfig = lib.mkOption {
+                type = lib.types.lines;
+                default = "";
+                description = "Extra Caddy directives for this virtual host";
               };
               icon = lib.mkOption {
                 type = lib.types.nullOr lib.types.str;
@@ -344,12 +351,17 @@ in
         email = featureCall.unifiedDNS.email;
         virtualHosts = lib.mapAttrs' (
           name: svc:
+          let
+            port = portOf svc;
+            svcExtra = extraConfigOf svc;
+          in
           lib.nameValuePair "${name}.${domain}" {
             useACMEHost = domain;
             extraConfig = ''
               ${featureCall.unifiedDNS.accessControl}
               encode zstd gzip
-              reverse_proxy 127.0.0.1:${toString (portOf svc)}
+              ${lib.optionalString (port != null) "reverse_proxy 127.0.0.1:${toString port}"}
+              ${svcExtra}
             '';
           }
         ) featureCall.unifiedDNS.proxyServices;

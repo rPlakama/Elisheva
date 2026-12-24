@@ -35,9 +35,7 @@
       enable = true;
       primaryDrive = "/dev/nvme1n1";
       swap.enable = true;
-      format.BTRFS = {
-        compression = "zstd:3";
-      };
+      format.BTRFS = { };
       mode.impermanence = { };
     };
 
@@ -46,8 +44,6 @@
       gsr.enable = true;
       hookshot.enable = true;
     };
-    flatpak.enable = true;
-    # qbit.enable = true;
     bluetooth-injct = {
       enable = true;
       MSIB550Board = true;
