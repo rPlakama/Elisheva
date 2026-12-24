@@ -35,15 +35,6 @@
       enable = true;
       gsr.enable = true;
     };
-    eacv2.enable = false;
-    lanzaboote.enable = true;
-    flatpak = {
-      enable = true;
-      packages = [
-        "com.epicgames.launcher"
-        "org.vinegarhq.Sober"
-      ];
-    };
 
     syncthing.enable = true;
     virtualization.enable = true;

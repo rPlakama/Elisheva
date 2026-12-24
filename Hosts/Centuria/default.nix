@@ -27,7 +27,7 @@
       enable = true;
       externalInference.enable = true;
       localInference = {
-        llama.enable = true;
+        llama.enable = false;
       };
     };
 
@@ -43,10 +43,6 @@
       enable = true;
       gsr.enable = true;
       hookshot.enable = true;
-    };
-    bluetooth-injct = {
-      enable = true;
-      MSIB550Board = true;
     };
     syncthing.enable = true;
     art-toolchain.enable = true;
