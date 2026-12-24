@@ -50,8 +50,10 @@ in
       };
     };
 
-    services.nginx.virtualHosts.${forgejoHost}.extraConfig = ''
-      client_max_body_size 512M;
+    services.caddy.virtualHosts.${forgejoHost}.extraConfig = ''
+      request_body {
+        max_size 512MB
+      }
     '';
 
     services.forgejo = {

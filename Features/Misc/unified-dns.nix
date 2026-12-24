@@ -141,7 +141,7 @@ let
 in
 {
   options.features.unifiedDNS = {
-    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (Pi-hole + Nginx)";
+    enable = lib.mkEnableOption "Unified DNS and Reverse Proxy (Pi-hole + Caddy)";
 
     email = lib.mkOption {
       type = lib.types.str;
@@ -174,7 +174,7 @@ in
         ]
       );
       default = { };
-      description = "Services to be proxied by Nginx and registered in Pi-hole (a port or an attrset with port/icon/description)";
+      description = "Services to be proxied by Caddy and registered in Pi-hole (a port or an attrset with port/icon/description)";
     };
 
     gateway = lib.mkOption {
@@ -208,10 +208,11 @@ in
 
     accessControl = lib.mkOption {
       type = lib.types.str;
-      default =
-        lib.concatMapStringsSep "\n" (ip: "allow ${ip};") featureCall.unifiedDNS.allowedIPs
-        + "\ndeny all;\n";
-      description = "Nginx access-control block applied to every proxied virtual host";
+      default = ''
+        @denied not remote_ip ${lib.concatStringsSep " " featureCall.unifiedDNS.allowedIPs}
+        respond @denied 403
+      '';
+      description = "Caddy access-control block applied to every proxied virtual host";
     };
   };
 
@@ -244,10 +245,6 @@ in
       networkmanager.dns = "none";
       firewall = {
         trustedInterfaces = [ "tailscale0" ];
-        allowedTCPPorts = [
-          80
-          443
-        ];
       };
     };
 
@@ -341,33 +338,19 @@ in
         ports = [ 8081 ];
       };
 
-      nginx = {
+      caddy = {
         enable = true;
-        recommendedGzipSettings = true;
-        recommendedOptimisation = true;
-        recommendedProxySettings = true;
-        recommendedTlsSettings = true;
-        eventsConfig = ''
-          worker_connections 2048;
-          multi_accept on;
-        '';
-        appendHttpConfig = ''
-          keepalive_requests 1000;
-          open_file_cache max=4096 inactive=30s;
-          open_file_cache_valid 60s;
-          open_file_cache_min_uses 2;
-          open_file_cache_errors on;
-        '';
+        openFirewall = true;
+        email = featureCall.unifiedDNS.email;
         virtualHosts = lib.mapAttrs' (
           name: svc:
           lib.nameValuePair "${name}.${domain}" {
             useACMEHost = domain;
-            forceSSL = true;
-            extraConfig = featureCall.unifiedDNS.accessControl;
-            locations."/" = {
-              proxyPass = "http://127.0.0.1:${toString (portOf svc)}";
-              proxyWebsockets = true;
-            };
+            extraConfig = ''
+              ${featureCall.unifiedDNS.accessControl}
+              encode zstd gzip
+              reverse_proxy 127.0.0.1:${toString (portOf svc)}
+            '';
           }
         ) featureCall.unifiedDNS.proxyServices;
       };
@@ -382,7 +365,7 @@ in
         dnsProvider = "hetzner";
         environmentFile = config.sops.secrets."hetzner/api".path;
         dnsResolver = "1.1.1.1:53";
-        group = "nginx";
+        group = "caddy";
         webroot = null;
       };
     };

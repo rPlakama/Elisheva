@@ -30,7 +30,7 @@ let
       MemoryHigh = "512M";
       MemoryMax = "768M";
     };
-    nginx = {
+    caddy = {
       CPUWeight = 200;
       Nice = -5;
       IOWeight = 200;
