@@ -46,10 +46,10 @@
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     preservation.url = "github:nix-community/preservation";
 
-    ao3instance.url = "git+https://git.moontier.online/rPlakama/ao3instance";
     twatch.url = "git+https://git.moontier.online/rPlakama/twatch";
     musika.url = "git+https://git.moontier.online/rPlakama/musika";
     luthesca.url = "git+https://git.moontier.online/rPlakama/Luthesca";
+    vundabar.url = "git+https://git.moontier.online/rPlakama/vundabar";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
 
     sops-nix = {

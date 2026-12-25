@@ -115,11 +115,9 @@ in
       let
         kernel = config.boot.kernelPackages.kernel;
         rustTarget =
-          if pkgs.stdenv.hostPlatform.isAarch64 then
-            "aarch64-unknown-none"
-          else
-            "x86_64-unknown-none";
-        toolchainToml = (builtins.fromTOML (builtins.readFile "${inputs.nvdriver}/rust-toolchain.toml")).toolchain;
+          if pkgs.stdenv.hostPlatform.isAarch64 then "aarch64-unknown-none" else "x86_64-unknown-none";
+        toolchainToml =
+          (builtins.fromTOML (builtins.readFile "${inputs.nvdriver}/rust-toolchain.toml")).toolchain;
         rustBin = inputs.rust-overlay.lib.mkRustBin { } pkgs;
         rustToolchain = rustBin.fromRustupToolchain {
           channel = toolchainToml.channel;
