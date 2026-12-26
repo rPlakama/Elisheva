@@ -12,7 +12,6 @@ in
 {
   imports = [
     inputs.luthesca.nixosModules.default
-    inputs.ao3instance.nixosModules.default
   ];
 
   options.features.library = {

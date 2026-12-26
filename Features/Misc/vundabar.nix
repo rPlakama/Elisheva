@@ -6,7 +6,7 @@
 }:
 let
   featureCall = config.features;
-  nv = config.core.gpu.nvidia;
+  nv = config.core.gpu.nvidia.enable;
   vundabarPort = 9882;
 in
 {
@@ -37,6 +37,7 @@ in
           space = "watch";
           kind = "series";
           rootPath = "/media/series";
+          autoMatchMetadata = true;
         }
 
         {
@@ -44,6 +45,7 @@ in
           space = "watch";
           kind = "films";
           rootPath = "/media/films";
+          autoMatchMetadata = true;
         }
 
         {
@@ -51,6 +53,7 @@ in
           space = "read";
           kind = "novels";
           rootPath = "/media/literature/novels";
+          autoMatchMetadata = true;
         }
 
         {
@@ -58,6 +61,7 @@ in
           space = "read";
           kind = "manga";
           rootPath = "/media/literature/mangas/mangas";
+          autoMatchMetadata = true;
         }
       ];
 

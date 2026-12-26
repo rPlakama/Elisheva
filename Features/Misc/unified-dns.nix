@@ -49,10 +49,6 @@ let
       url = "https://v.firebog.net/hosts/Easyprivacy.txt";
       description = "Firebog EasyPrivacy - trackers";
     }
-    {
-      url = "https://v.firebog.net/hosts/Prigent-Ads.txt";
-      description = "Firebog Prigent Ads";
-    }
 
     # Anti-malware, phishing, scams, pop-ups & badware (excluding TIF to avoid false positives)
     {

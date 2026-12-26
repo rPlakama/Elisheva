@@ -67,6 +67,7 @@
     rtorrent.enable = true;
     sillytarven.enable = true;
     ai-tools.enable = true;
+    vundabar.enable = true;
 
     bots = {
       enable = true;
