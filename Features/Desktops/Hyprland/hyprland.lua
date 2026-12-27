@@ -10,4 +10,3 @@ require("binds")
 
 -- Shell Integrations
 @ImportNoctalia@
-@ImportDmsShell@

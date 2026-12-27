@@ -19,7 +19,6 @@ let
 
   scaleValue = if outputCfg.scale != null then toString outputCfg.scale else "1";
   vrrValue = if outputCfg.vrr.enable then "1" else "0";
-  dmsImport = optionalString featureCall.dms-shell.enable ''require("dmsBinds")'';
   noctaliaImport = optionalString featureCall.noctalia.enable ''require("noctaliaBinds")'';
 in
 {
@@ -37,11 +36,9 @@ in
       ];
 
       xdg.config.files = {
-        "hypr/hyprland.lua".text =
-          builtins.replaceStrings
-            [ "@ImportDmsShell@" "@ImportNoctalia@" ]
-            [ dmsImport noctaliaImport ]
-            (builtins.readFile ./hyprland.lua);
+        "hypr/hyprland.lua".text = builtins.replaceStrings [ "@ImportNoctalia@" ] [ noctaliaImport ] (
+          builtins.readFile ./hyprland.lua
+        );
 
         "hypr/env.lua".text =
           builtins.replaceStrings
@@ -50,16 +47,12 @@ in
             (builtins.readFile ./env.lua);
 
         "hypr/monitors.lua".text =
-          builtins.replaceStrings
-            [ "@monitor@" "@scale@" "@vrr@" ]
-            [ outputCfg.monitor scaleValue vrrValue ]
+          builtins.replaceStrings [ "@monitor@" "@scale@" "@vrr@" ] [ outputCfg.monitor scaleValue vrrValue ]
             (builtins.readFile ./monitors.lua);
 
-        "hypr/input.lua".text =
-          builtins.replaceStrings
-            [ "@keyboardLayout@" ]
-            [ keyboardLayout ]
-            (builtins.readFile ./input.lua);
+        "hypr/input.lua".text = builtins.replaceStrings [ "@keyboardLayout@" ] [ keyboardLayout ] (
+          builtins.readFile ./input.lua
+        );
 
         "hypr/appearance.lua".source = ./appearance.lua;
         "hypr/animations.lua".source = ./animations.lua;

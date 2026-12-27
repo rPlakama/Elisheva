@@ -31,7 +31,6 @@ let
     }
   '';
 
-  dmsImport = optionalString featureCall.dms-shell.enable ''include "dmsBinds.kdl"'';
   noctaliaImport = optionalString featureCall.noctalia.enable ''include "noctaliaBinds.kdl"'';
 in
 {
@@ -47,9 +46,8 @@ in
 
       xdg.config.files."niri/config.kdl".text =
         builtins.replaceStrings
-          [ "@ImportDmsShell@" "@ImportNoctalia@" "@cursor@" "@keyboardLayout@" "@output@" ]
+          [ "@ImportNoctalia@" "@cursor@" "@keyboardLayout@" "@output@" ]
           [
-            dmsImport
             noctaliaImport
             cursorBlock
             keyboardLayout

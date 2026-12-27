@@ -61,7 +61,6 @@
     slskd.enable = true;
     homepage.enable = true;
     syncthing.enable = true;
-    jellyfin.enable = true;
     navidrome.enable = true;
     forgejo.enable = true;
     rtorrent.enable = true;

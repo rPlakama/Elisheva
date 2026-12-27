@@ -4,7 +4,8 @@
   inputs,
   pkgs,
   ...
-}: let
+}:
+let
   headless = config.core.headless;
   theming = config.features.theming;
   kde = config.features.kdeDesktop.enable;
@@ -13,7 +14,8 @@
   hasWaylandCompositor = niri || config.features.hyprland.enable || config.features.umbriel.enable;
   desktopManager = kde || gnome;
   noctaliaGreeter = config.features.noctalia.enable && !headless && !desktopManager;
-in {
+in
+{
   imports = [ inputs.noctalia-greeter.nixosModules.default ];
 
   options.features.desktop.output = {
@@ -35,10 +37,6 @@ in {
       {
         assertion = !(kde && gnome);
         message = "features.kdeDesktop and features.gnomeDesktop cannot be enabled at the same time";
-      }
-      {
-        assertion = !(config.features.noctalia.enable && config.features.dms-shell.enable);
-        message = "features.noctalia and features.dms-shell cannot be enabled at the same time";
       }
     ];
 

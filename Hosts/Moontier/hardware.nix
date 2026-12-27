@@ -13,8 +13,6 @@ let
   };
 
   dotnetServices = [
-    "jellyfin"
-    "kavita"
     "slskd"
     "sonarr"
     "radarr"
@@ -42,23 +40,7 @@ let
     };
 
     # User-facing media & web services
-    jellyfin = {
-      CPUWeight = 100;
-      IOWeight = 100;
-      MemoryHigh = "1536M";
-      MemoryMax = "2G";
-    };
-    kavita = {
-      CPUWeight = 100;
-      IOWeight = 100;
-      MemoryHigh = "768M";
-      MemoryMax = "1G";
-    };
     navidrome = {
-      CPUWeight = 100;
-      IOWeight = 100;
-    };
-    ao3instance = {
       CPUWeight = 100;
       IOWeight = 100;
     };
@@ -70,19 +52,6 @@ let
     };
 
     # Background / batch services
-    qbittorrent = {
-      CPUWeight = 40;
-      Nice = 10;
-      IOWeight = 10;
-      IOSchedulingClass = "idle";
-      MemoryHigh = "768M";
-      MemoryMax = "1G";
-    };
-    qui = {
-      CPUWeight = 40;
-      Nice = 10;
-      IOWeight = 10;
-    };
     sonarr = {
       CPUWeight = 40;
       Nice = 10;
@@ -102,13 +71,6 @@ let
       CPUWeight = 40;
       Nice = 10;
       IOWeight = 50;
-    };
-    docker-suwayomi-server = {
-      CPUWeight = 50;
-      Nice = 5;
-      IOWeight = 50;
-      MemoryHigh = "1G";
-      MemoryMax = "1536M";
     };
 
     # Heavy CPU/IO background workers
@@ -213,11 +175,9 @@ in
   };
 
   systemd.services = lib.mkMerge [
-    (lib.mapAttrs (
-      _: tierCfg: {
-        serviceConfig = tierCfg;
-      }
-    ) serviceTiers)
+    (lib.mapAttrs (_: tierCfg: {
+      serviceConfig = tierCfg;
+    }) serviceTiers)
     (lib.genAttrs dotnetServices (_: {
       environment = dotnetWorkstationEnv;
     }))
