@@ -55,6 +55,7 @@ in
     };
 
     benchtools.enable = true;
+    # radicle.enable = true;
 
     disko = {
       enable = true;

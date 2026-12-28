@@ -42,6 +42,7 @@ in
         [
           inputs.helium-browser.packages.${system}.default
           inputs.musika.packages.${system}.default
+          inputs.vundabar.packages.${system}.desktop
           qbittorrent
           (pkgs.callPackage ../../pkgs/phoenix-discord.nix { })
           telegram-desktop

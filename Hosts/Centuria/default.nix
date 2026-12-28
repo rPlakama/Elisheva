@@ -47,7 +47,6 @@
     syncthing.enable = true;
     art-toolchain.enable = true;
     benchtools.enable = true;
-    coolercontrol.enable = true;
 
     noctalia.enable = true;
     hyprland.enable = true;

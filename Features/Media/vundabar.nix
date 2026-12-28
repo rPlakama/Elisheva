@@ -9,7 +9,6 @@ let
   nv = config.core.gpu.nvidia.enable;
   vundabarPort = 9882;
   libretranslatePort = 5633;
-
 in
 {
   imports = [
@@ -27,6 +26,7 @@ in
         description = "Typ sh twag";
       };
     };
+
     services = {
       libretranslate = {
         enable = true;
@@ -39,10 +39,23 @@ in
       vundabar = {
         enable = true;
         port = vundabarPort;
-        group = "media";
+        extraGroups = [ "media" ];
         hwTranscode = if nv then "nvenc" else "vaapi";
-        libraries = [
 
+        # Required so Vundabar's SSRF guard allow local LibreTranslate
+        allowPrivateProviderEndpoints = true;
+
+        # (vundabar-external <-> vundabar-internal <-> vundabar-server).(external acess)
+        externalBridge = {
+          enable = true;
+          listenMode = "unix"; # recommended: keeps PrivateNetwork = true
+          proxyGroup = "caddy";
+          allowWrites = false;
+          allowSubprocesses = false;
+          allowAdmin = false;
+        };
+
+        libraries = [
           {
             name = "Series";
             space = "watch";
@@ -50,7 +63,6 @@ in
             rootPath = "/media/series";
             autoMatchMetadata = true;
           }
-
           {
             name = "Films";
             space = "watch";
@@ -58,7 +70,6 @@ in
             rootPath = "/media/films";
             autoMatchMetadata = true;
           }
-
           {
             name = "Novels";
             space = "read";
@@ -66,14 +77,12 @@ in
             rootPath = "/media/literature/novels";
             autoMatchMetadata = true;
           }
-
           {
             name = "Doujishin";
             space = "read";
             kind = "manga";
             rootPath = "/media/literature/doujishin";
           }
-
           {
             name = "Manga";
             space = "read";
@@ -82,7 +91,6 @@ in
             autoMatchMetadata = true;
           }
         ];
-
       };
     };
   };
