@@ -1,6 +1,8 @@
 digraph cross_talk {
   rankdir = LR;
   splines = spline;
+  nodesep = 0.15;
+  ranksep = 0.35;
   bgcolor = "#0f1117";
   pad = 0.6;
   fontname = "sans-serif";
@@ -17,7 +19,7 @@ digraph cross_talk {
     fontcolor = "#e9ecef";
     style = "dashed,rounded";
     color = "#5f3dc4";
-    core [label = "Core\nbootloader · gpu · hjem\nkernel · nix · packages · power\nservices · system · user\nzram", fillcolor = "#2b1f4e"];
+    core [label = "Core\nbootloader · cpu · gpu · hjem\nnix · packages · performance · power\nservices · ssh-ring · system · user\nzram", fillcolor = "#2b1f4e"];
   }
 
   subgraph cluster_desktop {
@@ -27,9 +29,18 @@ digraph cross_talk {
     color = "#0b7285";
     graphicalPkgs [label = "graphical-pkgs"];
     niri [label = "niri"];
+    hyprland [label = "hyprland"];
     noctalia [label = "noctalia"];
-    dms_shell [label = "dms-shell"];
     umbriel [label = "umbriel"];
+  }
+
+  subgraph cluster_dev {
+    label = "Dev";
+    fontcolor = "#e9ecef";
+    style = "dashed,rounded";
+    color = "#7048e8";
+    ai_tools [label = "ai-tools"];
+    forgejo [label = "forgejo"];
   }
 
   subgraph cluster_media {
@@ -38,13 +49,13 @@ digraph cross_talk {
     style = "dashed,rounded";
     color = "#e8590c";
     mediaDefault [label = "media\n(default aggregator)"];
-    jellyfin [label = "jellyfin"];
-    library [label = "library\n(kavita/suwayomi)"];
     lidarr_overlay [label = "lidarr-overlay"];
     navidrome [label = "navidrome"];
     rrstack [label = "rrstack"];
+    rtorrent [label = "rTorrent"];
     slskd [label = "slskd"];
     unmanic [label = "unmanic"];
+    vundabar [label = "vundabar\n(library)"];
   }
 
   subgraph cluster_misc {
@@ -56,12 +67,12 @@ digraph cross_talk {
     disko [label = "disko"];
     gaming [label = "gaming"];
     homepage [label = "homepage"];
-    ai_tools [label = "ai-tools"];
-    minecraft [label = "minecraft-server"];
     neovim [label = "neovim\n(hjem)"];
-    syncthing [label = "syncthing"];
+    opencloud [label = "opencloud"];
     qbit [label = "qbit\n(qBittorrent)"];
+    sillytarven [label = "sillytarven"];
     sunshine [label = "sunshine"];
+    syncthing [label = "syncthing"];
     theming [label = "theming"];
     virtualization [label = "virtualization"];
   }
@@ -74,6 +85,7 @@ digraph cross_talk {
     preservation [label = "preservation", shape = component, fillcolor = "#5c3d0e", color = "#f08c00"];
     mediaPermissions [label = "mediaPermissions", shape = component, fillcolor = "#5c3d0e", color = "#f08c00"];
     unifiedDNS [label = "unifiedDNS", shape = component, fillcolor = "#5c3d0e", color = "#f08c00"];
+    desktopOutput [label = "desktop.output", shape = component, fillcolor = "#5c3d0e", color = "#f08c00"];
   }
 
   subgraph cluster_hosts {
@@ -87,90 +99,120 @@ digraph cross_talk {
   }
 
   /* ---- Core -> features ---- */
-  core -> preservation [label = "fwupd dir", color = "#1971c2"];
+  core -> preservation [label = "fwupd dir\n(non-headless)", color = "#1971c2"];
+  core -> unifiedDNS [label = "reads enable\n(DNS flags)", color = "#868e96", style = "dashed"];
 
   /* ---- Desktops cross-talk ---- */
+  theming -> niri [label = "enable default", color = "#868e96", style = "dashed"];
+  theming -> hyprland [label = "enable default", color = "#868e96", style = "dashed"];
+  theming -> umbriel [label = "enable default", color = "#868e96", style = "dashed"];
   niri -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
-  theming -> niri [label = "defaults enable", color = "#868e96", style = "dashed"];
-  noctalia -> theming [label = "reads fontFamily/darkTheme", color = "#868e96", style = "dashed"];
-  graphicalPkgs -> theming [label = "reads monoFont/monoFontSize", color = "#868e96", style = "dashed"];
-  neovim -> theming [label = "reads base16Theme/enable", color = "#868e96", style = "dashed"];
-  noctalia -> niri [label = "writes noctalia.import\n+ asserts niri.enable\n+ reads noctalia.enabled", color = "#c92a2a", style = "dashed"];
-  noctalia -> graphicalPkgs [label = "foot.theme", color = "#7048e8"];
-  noctalia -> umbriel [label = "reads umbriel.enable", color = "#868e96", style = "dashed"];
-  umbriel -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
-  umbriel -> noctalia [label = "reads noctalia.enable", color = "#868e96", style = "dashed"];
-  dms_shell -> niri [label = "writes dms-shell.import\n+ reads dms-shell.enabled", color = "#7048e8"];
+  niri -> noctalia [label = "reads enable\n(include binds)", color = "#868e96", style = "dashed"];
+  niri -> desktopOutput [label = "reads output", color = "#868e96", style = "dashed"];
   niri -> core [label = "reads keyboardLayout", color = "#868e96", style = "dashed"];
-  umbriel -> core [label = "reads keyboardLayout,\nisLaptop.usesPPD", color = "#868e96", style = "dashed"];
+  hyprland -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
+  hyprland -> noctalia [label = "reads enable\n(require binds)", color = "#868e96", style = "dashed"];
+  hyprland -> desktopOutput [label = "reads output", color = "#868e96", style = "dashed"];
+  hyprland -> core [label = "reads keyboardLayout", color = "#868e96", style = "dashed"];
+  noctalia -> theming [label = "reads fontFamily/darkTheme", color = "#868e96", style = "dashed"];
+  noctalia -> graphicalPkgs [label = "foot.theme", color = "#7048e8"];
+  noctalia -> umbriel [label = "writes settings\n+ reads enable", color = "#7048e8"];
+  noctalia -> niri [label = "asserts one of niri/\numbriel/hyprland\n+ binds", color = "#c92a2a", style = "dashed"];
+  noctalia -> hyprland [label = "binds when enabled", color = "#868e96", style = "dashed"];
+  umbriel -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
+  umbriel -> desktopOutput [label = "reads output", color = "#868e96", style = "dashed"];
+  umbriel -> core [label = "reads keyboardLayout", color = "#868e96", style = "dashed"];
+  graphicalPkgs -> theming [label = "reads monoFont/monoFontSize", color = "#868e96", style = "dashed"];
+  graphicalPkgs -> core [label = "reads isLaptop.enable", color = "#868e96", style = "dashed"];
+
+  /* ---- Dev -> hubs ---- */
+  ai_tools -> preservation [label = "system: /var/lib/models\n(llama)", color = "#1971c2"];
+  ai_tools -> core [label = "reads gpu.nvidia/amd", color = "#868e96", style = "dashed"];
+  forgejo -> preservation [label = "/var/lib/forgejo", color = "#1971c2"];
+  forgejo -> unifiedDNS [label = "proxyServices.<subdomain>\n(git:3002)", color = "#2f9e44"];
+  forgejo -> unifiedDNS [label = "assert: requires unifiedDNS", color = "#c92a2a", style = "dashed"];
 
   /* ---- Media -> hubs ---- */
   mediaDefault -> mediaPermissions [label = "reads enable\n(CLI pkgs)", color = "#868e96", style = "dashed"];
-  jellyfin -> mediaPermissions [label = "enable", color = "#e8590c"];
-  jellyfin -> preservation [label = "/var/lib/jellyfin", color = "#1971c2"];
-  jellyfin -> unifiedDNS [label = "jellyfin:8096", color = "#2f9e44"];
-  library -> mediaPermissions [label = "enable", color = "#e8590c"];
-  library -> preservation [label = "downloadPath,\n/var/lib/kavita,\n/var/lib/suwayomi-server", color = "#1971c2"];
-  library -> unifiedDNS [label = "kavita:3034,\nsuwayomi:4567", color = "#2f9e44"];
-  navidrome -> mediaPermissions [label = "enable + writableServices", color = "#e8590c"];
+  lidarr_overlay -> rrstack [label = "reads enable\n+ lidarr.enable", color = "#868e96", style = "dashed"];
+  navidrome -> mediaPermissions [label = "enable\n+ writableServices", color = "#e8590c"];
   navidrome -> preservation [label = "/var/lib/navidrome", color = "#1971c2"];
   navidrome -> unifiedDNS [label = "navidrome:4533", color = "#2f9e44"];
   rrstack -> mediaPermissions [label = "enable", color = "#e8590c"];
-  rrstack -> preservation [label = "jackett/sonarr/\nradarr/prowlarr", color = "#1971c2"];
-  rrstack -> unifiedDNS [label = "jackett/sonarr/radarr/\nprowlarr (lidarr off)", color = "#2f9e44"];
+  rrstack -> preservation [label = "sonarr/radarr/\nprowlarr/flaresolverr\n(+lidarr)", color = "#1971c2"];
+  rrstack -> unifiedDNS [label = "sonarr/radarr/\nprowlarr/flaresolverr\n(+lidarr)", color = "#2f9e44"];
+  rtorrent -> mediaPermissions [label = "enable", color = "#e8590c"];
+  rtorrent -> preservation [label = "/var/lib/rtorrent\n/var/lib/rutorrent", color = "#1971c2"];
+  rtorrent -> unifiedDNS [label = "rtorrent + rutorrent\n(Caddy extraConfig)", color = "#2f9e44"];
   slskd -> mediaPermissions [label = "enable", color = "#e8590c"];
   slskd -> preservation [label = "/var/lib/slskd", color = "#1971c2"];
   slskd -> unifiedDNS [label = "slskd:5030", color = "#2f9e44"];
-  unmanic -> mediaPermissions [label = "enable", color = "#e8590c"];
-  unmanic -> preservation [label = "/var/lib/unmanic", color = "#1971c2"];
-  unmanic -> unifiedDNS [label = "unmanic:8226", color = "#2f9e44"];
+  unmanic -> mediaPermissions [label = "containers.unmanic\n+ reads gid", color = "#e8590c"];
+  vundabar -> mediaPermissions [label = "enable", color = "#e8590c"];
+  vundabar -> preservation [label = "/var/lib/vundabar", color = "#1971c2"];
+  vundabar -> unifiedDNS [label = "vundabar:9882", color = "#2f9e44"];
+  vundabar -> core [label = "reads gpu.nvidia.enable", color = "#868e96", style = "dashed"];
+
+  /* ---- Hub -> hub ---- */
+  mediaPermissions -> preservation [label = "container dataDirs", color = "#1971c2"];
+  mediaPermissions -> unifiedDNS [label = "container proxyName", color = "#2f9e44"];
+  mediaPermissions -> virtualization [label = "containers map", color = "#7048e8"];
+  unifiedDNS -> preservation [label = "/var/lib/pihole", color = "#1971c2"];
+  unifiedDNS -> unifiedDNS [label = "pi-hole:8081\n(self-proxy)", color = "#2f9e44", style = "dashed"];
+  preservation -> disko [label = "assert: requires disko\n(read enable/mode)", color = "#c92a2a", style = "dashed"];
 
   /* ---- Misc -> hubs ---- */
   bots -> preservation [label = "home: ascending-bots", color = "#1971c2"];
   gaming -> preservation [label = "home: .steam, Games", color = "#1971c2"];
-  homepage -> unifiedDNS [label = "dashboard:8082\n+ reads proxyServices", color = "#2f9e44"];
+  homepage -> unifiedDNS [label = "dashboard: writes proxyServices\n+ reads proxyServices", color = "#2f9e44"];
   homepage -> unifiedDNS [label = "assert: needs unifiedDNS", color = "#c92a2a", style = "dashed"];
-  ai_tools -> preservation [label = "home: .ollama", color = "#1971c2"];
-  syncthing -> preservation [label = "/var/lib/syncthing", color = "#1971c2"];
-  syncthing -> unifiedDNS [label = "syncthing:8384", color = "#2f9e44"];
+  neovim -> theming [label = "reads base16Theme/enable", color = "#868e96", style = "dashed"];
+  opencloud -> preservation [label = "/var/lib/opencloud\n/etc/opencloud", color = "#1971c2"];
+  opencloud -> unifiedDNS [label = "opencloud:9200", color = "#2f9e44"];
   qbit -> mediaPermissions [label = "enable (headless)", color = "#e8590c"];
-  qbit -> preservation [label = "/var/lib/qbittorrent\n/var/lib/qui", color = "#1971c2"];
-  qbit -> unifiedDNS [label = "qui:3000, qbittorrent:8080", color = "#2f9e44"];
+  qbit -> preservation [label = "/var/lib/qbittorrent\n+ headless: /var/lib/qui", color = "#1971c2"];
+  qbit -> unifiedDNS [label = "qui:3000\nqbittorrent:8080", color = "#2f9e44"];
+  sillytarven -> preservation [label = "/var/lib/SillyTavern", color = "#1971c2"];
+  sillytarven -> unifiedDNS [label = "sillytarven:9921\n+ reads allowedIPs", color = "#2f9e44"];
   sunshine -> preservation [label = "/var/lib/sunshine", color = "#1971c2"];
-  virtualization -> preservation [label = "/var/lib/containers\n/var/lib/libvirt", color = "#1971c2"];
-  unifiedDNS -> preservation [label = "/etc/pihole", color = "#1971c2"];
-  unifiedDNS -> unifiedDNS [label = "pi-hole:8081 (self-proxy)", color = "#2f9e44", style = "dashed"];
-  preservation -> disko [label = "assert: requires disko", color = "#c92a2a", style = "dashed"];
+  syncthing -> preservation [label = "headless: /var/lib/syncthing", color = "#1971c2"];
+  syncthing -> unifiedDNS [label = "headless: syncthing:8384", color = "#2f9e44"];
+  virtualization -> preservation [label = "/var/lib/docker\n/var/lib/libvirt", color = "#1971c2"];
 
   /* ---- Hosts -> features ---- */
   moontier -> unifiedDNS [label = "gateway/email", color = "#5c7cfa", style = "dotted"];
-  moontier -> minecraft [label = "", color = "#5c7cfa", style = "dotted"];
-  moontier -> neovim [label = "", color = "#5c7cfa", style = "dotted"];
-  moontier -> library [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> rrstack [label = "", color = "#5c7cfa", style = "dotted"];
-  moontier -> qbit [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> rtorrent [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> slskd [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> homepage [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> syncthing [label = "", color = "#5c7cfa", style = "dotted"];
-  moontier -> jellyfin [label = "", color = "#5c7cfa", style = "dotted"];
-  moontier -> unmanic [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> navidrome [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> forgejo [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> sillytarven [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> ai_tools [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> vundabar [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> opencloud [label = "", color = "#5c7cfa", style = "dotted"];
   moontier -> bots [label = "", color = "#5c7cfa", style = "dotted"];
+  moontier -> neovim [label = "", color = "#5c7cfa", style = "dotted"];
 
   centuria -> niri [label = "", color = "#5c7cfa", style = "dotted"];
+  centuria -> hyprland [label = "", color = "#5c7cfa", style = "dotted"];
   centuria -> noctalia [label = "via niri", color = "#5c7cfa", style = "dotted"];
   centuria -> gaming [label = "", color = "#5c7cfa", style = "dotted"];
   centuria -> sunshine [label = "", color = "#5c7cfa", style = "dotted"];
-  centuria -> qbit [label = "", color = "#5c7cfa", style = "dotted"];
   centuria -> virtualization [label = "", color = "#5c7cfa", style = "dotted"];
+  centuria -> syncthing [label = "", color = "#5c7cfa", style = "dotted"];
+  centuria -> ai_tools [label = "", color = "#5c7cfa", style = "dotted"];
   centuria -> disko [label = "", color = "#5c7cfa", style = "dotted"];
-  centuria -> preservation [label = "", color = "#5c7cfa", style = "dotted"];
+  centuria -> preservation [label = "impermanence", color = "#5c7cfa", style = "dotted"];
   centuria -> neovim [label = "", color = "#5c7cfa", style = "dotted"];
 
+  arthoplerau -> desktopOutput [label = "vrr/scale", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> niri [label = "", color = "#5c7cfa", style = "dotted"];
+  arthoplerau -> hyprland [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> noctalia [label = "via niri", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> gaming [label = "", color = "#5c7cfa", style = "dotted"];
-  arthoplerau -> qbit [label = "", color = "#5c7cfa", style = "dotted"];
+  arthoplerau -> syncthing [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> virtualization [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> ai_tools [label = "", color = "#5c7cfa", style = "dotted"];
   arthoplerau -> disko [label = "", color = "#5c7cfa", style = "dotted"];
