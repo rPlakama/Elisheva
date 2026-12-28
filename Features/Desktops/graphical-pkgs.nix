@@ -50,7 +50,6 @@ in
           ripdrag
           obsidian
           kdePackages.okular
-          jellyfin-mpv-shim
           localsend
           pavucontrol
         ]

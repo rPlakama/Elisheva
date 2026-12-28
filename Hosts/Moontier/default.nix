@@ -63,6 +63,7 @@
     sillytarven.enable = true;
     ai-tools.enable = true;
     vundabar.enable = true;
+    opencloud.enable = true;
 
     bots = {
       enable = true;

@@ -95,8 +95,12 @@ in
         rutorrent = {
           description = "rTorrent web UI";
           extraConfig = ''
-            root * ${pkgs.rutorrent}/share/webapps/rutorrent
-            php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
+            root * ${config.services.rutorrent.dataDir}
+            @deniedPaths path /conf /conf/* /share /share/* /logs /logs/*
+            respond @deniedPaths 403
+            php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket} {
+              index off
+            }
             file_server
           '';
         };
