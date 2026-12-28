@@ -11,6 +11,7 @@
       enable = true;
     };
     cpu.amd = true;
+
     sshRing = {
       receive = [
         "Moontier"

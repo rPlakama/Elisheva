@@ -2,7 +2,7 @@ keys:
   - &Main age1nahmfd6uh5f8ugmayz2q5vr7d2j2w8ev30cm2c6ug7lm3acx8u7q3z0q88
   - &Arthoplerau age1dj4lse3sazkpw4vdkhddez50ea34kfh8mw5dkylhx0pmzqqtwvasvuwm88
   - &Moontier age1fhad5cu8sw0rcyejcq9gwgjp92dghe068yjn75euk3a26wwkug9q596f0h
-  - &Centuria age1jlaa6gml2vq9es5hhmc7x4tmyk4uzkx5tmel5xn84ctt7ecn6fssmaghh7
+  - &Centuria age16p8hvfgdqfzdsgzzlchqc0t8vdzqlzhm0a5d2g0zt804lshc9stq3qsxr9
 creation_rules:
   - path_regex: secrets.yaml
     key_groups:
