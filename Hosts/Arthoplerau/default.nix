@@ -11,7 +11,10 @@ in
     ../../Features
   ];
 
-  services.radicale.enable = true;
+  services.radicale = {
+    enable = true;
+    settings.auth.type = "none";
+  };
 
   core = {
     sshRing = {

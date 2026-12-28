@@ -43,10 +43,6 @@
       tailnetDomain = "tail932db6.ts.net";
     };
 
-    library = {
-      enable = true;
-      luthesca.enable = true;
-    };
     galleryDl = {
       enable = true;
       urls = [

@@ -8,6 +8,8 @@ let
   featureCall = config.features;
   nv = config.core.gpu.nvidia.enable;
   vundabarPort = 9882;
+  libretranslatePort = 5633;
+
 in
 {
   imports = [
@@ -25,46 +27,63 @@ in
         description = "Typ sh twag";
       };
     };
-    services.vundabar = {
-      enable = true;
-      port = vundabarPort;
-      group = "media";
-      hwTranscode = if nv then "nvenc" else "vaapi";
-      libraries = [
+    services = {
+      libretranslate = {
+        enable = true;
+        port = libretranslatePort;
+        disableWebUI = true;
+        updateModels = true;
+        extraArgs.load-only = "zh,en,pt";
+      };
 
-        {
-          name = "Series";
-          space = "watch";
-          kind = "series";
-          rootPath = "/media/series";
-          autoMatchMetadata = true;
-        }
+      vundabar = {
+        enable = true;
+        port = vundabarPort;
+        group = "media";
+        hwTranscode = if nv then "nvenc" else "vaapi";
+        libraries = [
 
-        {
-          name = "Films";
-          space = "watch";
-          kind = "films";
-          rootPath = "/media/films";
-          autoMatchMetadata = true;
-        }
+          {
+            name = "Series";
+            space = "watch";
+            kind = "series";
+            rootPath = "/media/series";
+            autoMatchMetadata = true;
+          }
 
-        {
-          name = "Novels";
-          space = "read";
-          kind = "novels";
-          rootPath = "/media/literature/novels";
-          autoMatchMetadata = true;
-        }
+          {
+            name = "Films";
+            space = "watch";
+            kind = "films";
+            rootPath = "/media/films";
+            autoMatchMetadata = true;
+          }
 
-        {
-          name = "Manga";
-          space = "read";
-          kind = "manga";
-          rootPath = "/media/literature/mangas/mangas";
-          autoMatchMetadata = true;
-        }
-      ];
+          {
+            name = "Novels";
+            space = "read";
+            kind = "novels";
+            rootPath = "/media/literature/novels";
+            autoMatchMetadata = true;
+          }
 
+          {
+            name = "Doujishin";
+            space = "read";
+            kind = "manga";
+            rootPath = "/media/literature/doujishin";
+          }
+
+          {
+            name = "Manga";
+            space = "read";
+            kind = "manga";
+            rootPath = "/media/literature/mangas/mangas";
+            autoMatchMetadata = true;
+          }
+        ];
+
+      };
     };
   };
 }
