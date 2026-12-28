@@ -95,7 +95,7 @@ in
         rutorrent = {
           description = "rTorrent web UI";
           extraConfig = ''
-            root * ${config.services.rutorrent.dataDir}
+            root * ${pkgs.rutorrent}/share/webapps/rutorrent
             php_fastcgi unix/${config.services.phpfpm.pools.rutorrent.socket}
             file_server
           '';
@@ -122,12 +122,11 @@ in
     services.phpfpm.pools.rutorrent = {
       user = config.services.rutorrent.user;
       group = config.services.rtorrent.group;
-      settings =
-        {
-          "listen.owner" = config.services.caddy.user;
-          "listen.group" = config.services.caddy.group;
-        }
-        // config.services.rutorrent.poolSettings;
+      settings = {
+        "listen.owner" = config.services.caddy.user;
+        "listen.group" = config.services.caddy.group;
+      }
+      // config.services.rutorrent.poolSettings;
     };
 
     services.caddy = {
