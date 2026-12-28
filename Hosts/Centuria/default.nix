@@ -53,4 +53,13 @@
     hyprland.enable = true;
     niri.enable = true;
   };
+
+  specialisation.nouveau.configuration =
+    { lib, ... }:
+    {
+      core.gpu.nvidia = {
+        nouveau.enable = lib.mkForce true;
+        gpuUnlock.enable = lib.mkForce false;
+      };
+    };
 }
