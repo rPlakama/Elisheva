@@ -1,10 +1,17 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+in
 {
 
   imports = [
+
     ./hardware.nix
     ../../Features
   ];
+
+  services.radicale.enable = true;
 
   core = {
     sshRing = {
@@ -44,9 +51,7 @@
       externalInference.enable = true;
     };
 
-    art-toolchain.enable = true;
     benchtools.enable = true;
-    umbriel.enable = true;
 
     disko = {
       enable = true;
@@ -62,5 +67,7 @@
   environment.systemPackages = with pkgs; [
     nodejs
     python3
+    inputs.cordial.packages.${system}.default
+
   ];
 }

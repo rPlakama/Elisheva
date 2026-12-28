@@ -43,7 +43,7 @@ in
           inputs.helium-browser.packages.${system}.default
           inputs.musika.packages.${system}.default
           qbittorrent
-          vesktop
+          (pkgs.callPackage ../../pkgs/phoenix-discord.nix { })
           telegram-desktop
           foot
           mpv

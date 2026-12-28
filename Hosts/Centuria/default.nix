@@ -33,7 +33,7 @@
 
     disko = {
       enable = true;
-      primaryDrive = "/dev/nvme1n1";
+      primaryDrive = "/dev/nvme0n1";
       swap.enable = true;
       format.BTRFS = { };
       mode.impermanence = { };

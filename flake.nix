@@ -50,6 +50,7 @@
     luthesca.url = "git+https://git.moontier.online/rPlakama/Luthesca";
     vundabar.url = "git+https://git.moontier.online/rPlakama/vundabar";
     gsr-ui-nix.url = "github:rPlakama/gsr-ui-nix";
+    cordial.url = "git+https://github.com/luohoa97/cordial";
 
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
@@ -141,6 +142,8 @@
           }).callPackage
             ./pkgs/strata.nix
             { };
+
+        phoenix-discord = pkgs.callPackage ./pkgs/phoenix-discord.nix { };
 
         atomic-chat = pkgs.callPackage ./pkgs/atomic-chat.nix { };
         atomic-chat-nvidia = pkgs.callPackage ./pkgs/atomic-chat.nix { variant = "nvidia"; };
