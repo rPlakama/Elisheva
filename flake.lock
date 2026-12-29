@@ -1281,11 +1281,11 @@
         "nixpkgs": "nixpkgs_13"
       },
       "locked": {
-        "lastModified": 1798498341,
-        "narHash": "sha256-bNZgue21EiVmWI+0Yr4luMpHN2t1L+wJcCSM51u0r9w=",
+        "lastModified": 1798503149,
+        "narHash": "sha256-Qkw/Dn+ArXdP+FrF5ah/6IyzTiczfpiHKolOdwAb5Lg=",
         "ref": "refs/heads/master",
-        "rev": "356920cadb066ba463c5b3ae145c5305779b2d8a",
-        "revCount": 138,
+        "rev": "c5bf46135a4d134ded69380357984dedbe9d9ae0",
+        "revCount": 141,
         "type": "git",
         "url": "https://git.moontier.online/rPlakama/vundabar"
       },

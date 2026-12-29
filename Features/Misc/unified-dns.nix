@@ -267,7 +267,10 @@ in
           dhcp.active = false;
           dns = {
             cnameRecords = [ ];
-            domain = domain;
+            domain = {
+              name = domain;
+              local = false;
+            };
             domainNeeded = true;
             bogusPriv = true;
             listeningMode = "ALL";

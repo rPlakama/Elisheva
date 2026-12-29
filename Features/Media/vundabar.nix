@@ -26,7 +26,7 @@ in
         port = vundabarPort;
         description = "Typ sh twag";
       };
-      cloudflareTunnel.proxyServices.api = {
+      cloudflareTunnel.proxyServices.vundabar = {
         port = vundabarExternalPort;
         description = "Vundabar external API";
       };

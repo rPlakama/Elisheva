@@ -13,7 +13,7 @@ let
     else if svc.port != null then
       "http://127.0.0.1:${toString svc.port}"
     else
-      svc.extraConfig;
+      svc.service;
 
   ingress = lib.mapAttrs' (
     name: svc:
@@ -56,10 +56,10 @@ in
                 default = null;
                 description = "Local service port (null if handled directly via extraConfig)";
               };
-              extraConfig = lib.mkOption {
-                type = lib.types.lines;
-                default = "";
-                description = "Fallback ingress service target when port is null";
+              service = lib.mkOption {
+                type = lib.types.nullOr lib.types.str;
+                default = null;
+                description = "Explicit cloudflared ingress service URL (used when port is null)";
               };
               icon = lib.mkOption {
                 type = lib.types.nullOr lib.types.str;
@@ -76,7 +76,7 @@ in
         ]
       );
       default = { };
-      description = "Services to be exposed through the Cloudflare Tunnel (a port or an attrset with port/extraConfig/icon/description)";
+      description = "Services to be exposed through the Cloudflare Tunnel (a port or an attrset with port/service/icon/description)";
     };
   };
 
@@ -85,6 +85,12 @@ in
       {
         assertion = cfg.tunnelID != null && cfg.tunnelID != "";
         message = "features.cloudflareTunnel.tunnelID must be set";
+      }
+      {
+        assertion = lib.all (svc: builtins.isInt svc || svc.port != null || svc.service != null) (
+          builtins.attrValues cfg.proxyServices
+        );
+        message = "features.cloudflareTunnel.proxyServices entries must set either `port` or a full `service` ingress URL";
       }
     ];
 
