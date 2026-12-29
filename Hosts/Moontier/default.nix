@@ -43,6 +43,11 @@
       tailnetDomain = "tail932db6.ts.net";
     };
 
+    cloudflareTunnel = {
+      enable = true;
+      tunnelID = "7b24107e-944f-4aac-9560-19bb970cd3ce";
+    };
+
     galleryDl = {
       enable = true;
       urls = [

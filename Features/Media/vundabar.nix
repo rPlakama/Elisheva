@@ -8,6 +8,7 @@ let
   featureCall = config.features;
   nv = config.core.gpu.nvidia.enable;
   vundabarPort = 9882;
+  vundabarExternalPort = 8098;
   libretranslatePort = 5633;
 in
 {
@@ -25,6 +26,10 @@ in
         port = vundabarPort;
         description = "Typ sh twag";
       };
+      cloudflareTunnel.proxyServices.api = {
+        port = vundabarExternalPort;
+        description = "Vundabar external API";
+      };
     };
 
     services = {
@@ -34,6 +39,16 @@ in
         disableWebUI = true;
         updateModels = true;
         extraArgs.load-only = "zh,en,pt";
+      };
+
+      caddy.virtualHosts."http://:${toString vundabarExternalPort}" = {
+        listenAddresses = [ "127.0.0.1" ];
+        extraConfig = ''
+          reverse_proxy unix//run/vundabar-external/http.sock {
+            header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+            flush_interval -1
+          }
+        '';
       };
 
       vundabar = {
@@ -53,6 +68,11 @@ in
           allowWrites = false;
           allowSubprocesses = false;
           allowAdmin = false;
+          rateLimitRpm = 120;
+          mediaRateLimitRpm = 300;
+          maxConcurrentStreams = 16;
+          maxStreamsPerAccount = 4;
+          allowLoopback = true;
         };
 
         libraries = [

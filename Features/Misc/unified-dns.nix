@@ -235,7 +235,7 @@ in
       }
     ];
 
-    sops.secrets."hetzner/api" = {
+    sops.secrets."cloudflare/api" = {
       owner = "acme";
       group = "acme";
       mode = "0400";
@@ -370,8 +370,8 @@ in
       certs."${domain}" = {
         inherit domain;
         extraDomainNames = [ "*.${domain}" ];
-        dnsProvider = "hetzner";
-        environmentFile = config.sops.secrets."hetzner/api".path;
+        dnsProvider = "cloudflare";
+        environmentFile = config.sops.secrets."cloudflare/api".path;
         dnsResolver = "1.1.1.1:53";
         group = "caddy";
         webroot = null;
