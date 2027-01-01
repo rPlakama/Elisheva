@@ -10,9 +10,10 @@ let
   theming = config.features.theming;
   kde = config.features.kdeDesktop.enable;
   gnome = config.features.gnomeDesktop.enable;
+  pollen = config.features.pollenDesktop.enable;
   niri = config.features.niri.enable;
-  hasWaylandCompositor = niri || config.features.hyprland.enable || config.features.umbriel.enable;
-  desktopManager = kde || gnome;
+  hasWaylandCompositor = niri || config.features.hyprland.enable || pollen;
+  desktopManager = kde || gnome || pollen;
   noctaliaGreeter = config.features.noctalia.enable && !headless && !desktopManager;
 in
 {
@@ -46,7 +47,7 @@ in
         libnotify
         wl-clipboard
         wl-mirror
-        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system}.luciole
       ]
     );
 
@@ -75,7 +76,7 @@ in
     };
 
     services.displayManager.noctalia-greeter = lib.mkIf noctaliaGreeter {
-      enable = true;
+      enable = if pollen then false else true;
       passwordless-sync-users = [ config.core.user ];
       cursorTheme.package = theming.cursorPackage;
       settings = {

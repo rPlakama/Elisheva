@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 let
   system = pkgs.stdenv.hostPlatform.system;
 
@@ -10,11 +15,6 @@ in
     ./hardware.nix
     ../../Features
   ];
-
-  services.radicale = {
-    enable = true;
-    settings.auth.type = "none";
-  };
 
   core = {
     sshRing = {
@@ -55,7 +55,6 @@ in
     };
 
     benchtools.enable = true;
-    # radicle.enable = true;
 
     disko = {
       enable = true;

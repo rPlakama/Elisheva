@@ -75,7 +75,7 @@ in {
   options.features.theming = {
     enable = mkOption {
       type = bool;
-      default = featureCall.niri.enable || featureCall.hyprland.enable || featureCall.umbriel.enable;
+      default = featureCall.niri.enable || featureCall.hyprland.enable || featureCall.pollenDesktop.enable;
       description = "Enable theme";
     };
 

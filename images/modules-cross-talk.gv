@@ -31,7 +31,6 @@ digraph cross_talk {
     niri [label = "niri"];
     hyprland [label = "hyprland"];
     noctalia [label = "noctalia"];
-    umbriel [label = "umbriel"];
   }
 
   subgraph cluster_dev {
@@ -105,7 +104,6 @@ digraph cross_talk {
   /* ---- Desktops cross-talk ---- */
   theming -> niri [label = "enable default", color = "#868e96", style = "dashed"];
   theming -> hyprland [label = "enable default", color = "#868e96", style = "dashed"];
-  theming -> umbriel [label = "enable default", color = "#868e96", style = "dashed"];
   niri -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
   niri -> noctalia [label = "reads enable\n(include binds)", color = "#868e96", style = "dashed"];
   niri -> desktopOutput [label = "reads output", color = "#868e96", style = "dashed"];
@@ -116,12 +114,8 @@ digraph cross_talk {
   hyprland -> core [label = "reads keyboardLayout", color = "#868e96", style = "dashed"];
   noctalia -> theming [label = "reads fontFamily/darkTheme", color = "#868e96", style = "dashed"];
   noctalia -> graphicalPkgs [label = "foot.theme", color = "#7048e8"];
-  noctalia -> umbriel [label = "writes settings\n+ reads enable", color = "#7048e8"];
-  noctalia -> niri [label = "asserts one of niri/\numbriel/hyprland\n+ binds", color = "#c92a2a", style = "dashed"];
+  noctalia -> niri [label = "asserts one of niri/\nhyprland\n+ binds", color = "#c92a2a", style = "dashed"];
   noctalia -> hyprland [label = "binds when enabled", color = "#868e96", style = "dashed"];
-  umbriel -> theming [label = "reads cursorTheme/size", color = "#868e96", style = "dashed"];
-  umbriel -> desktopOutput [label = "reads output", color = "#868e96", style = "dashed"];
-  umbriel -> core [label = "reads keyboardLayout", color = "#868e96", style = "dashed"];
   graphicalPkgs -> theming [label = "reads monoFont/monoFontSize", color = "#868e96", style = "dashed"];
   graphicalPkgs -> core [label = "reads isLaptop.enable", color = "#868e96", style = "dashed"];
 

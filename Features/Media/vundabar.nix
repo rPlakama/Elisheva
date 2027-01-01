@@ -26,7 +26,7 @@ in
         port = vundabarPort;
         description = "Typ sh twag";
       };
-      cloudflareTunnel.proxyServices.vundabar = {
+      cloudflareTunnel.proxyServices.vundabar-ext = {
         port = vundabarExternalPort;
         description = "Vundabar external API";
       };
@@ -55,6 +55,7 @@ in
         enable = true;
         port = vundabarPort;
         extraGroups = [ "media" ];
+
         hwTranscode = if nv then "nvenc" else "vaapi";
 
         # Required so Vundabar's SSRF guard allow local LibreTranslate
@@ -66,7 +67,7 @@ in
           listenMode = "unix"; # recommended: keeps PrivateNetwork = true
           proxyGroup = "caddy";
           allowWrites = false;
-          allowSubprocesses = false;
+          allowSubprocesses = true;
           allowAdmin = false;
           rateLimitRpm = 120;
           mediaRateLimitRpm = 300;

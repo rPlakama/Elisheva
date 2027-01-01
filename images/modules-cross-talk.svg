@@ -218,7 +218,7 @@
 <path fill="none" stroke="#c92a2a" stroke-dasharray="5,2" d="M299.49,-1081.37C324.85,-1074.36 362.68,-1065.04 396.38,-1061.25 436.79,-1056.7 447.26,-1059.26 487.88,-1061.25 502.44,-1061.96 518.47,-1063.42 532.25,-1064.87"/>
 <polygon fill="#c92a2a" stroke="#c92a2a" points="531.78,-1067.28 539,-1065.61 532.31,-1062.41 531.78,-1067.28"/>
 <text xml:space="preserve" text-anchor="middle" x="442.12" y="-1086.45" font-family="sans-serif" font-size="9.00" fill="#adb5bd">asserts one of niri/</text>
-<text xml:space="preserve" text-anchor="middle" x="442.12" y="-1075.2" font-family="sans-serif" font-size="9.00" fill="#adb5bd">umbriel/hyprland</text>
+<text xml:space="preserve" text-anchor="middle" x="442.12" y="-1075.2" font-family="sans-serif" font-size="9.00" fill="#adb5bd">hyprland</text>
 <text xml:space="preserve" text-anchor="middle" x="442.12" y="-1063.95" font-family="sans-serif" font-size="9.00" fill="#adb5bd">+ binds</text>
 </g>
 <!-- noctalia&#45;&gt;hyprland -->
@@ -228,47 +228,12 @@
 <polygon fill="#868e96" stroke="#868e96" points="526.4,-1243.01 533.81,-1242.63 527.78,-1238.31 526.4,-1243.01"/>
 <text xml:space="preserve" text-anchor="middle" x="442.12" y="-1218.45" font-family="sans-serif" font-size="9.00" fill="#adb5bd">binds when enabled</text>
 </g>
-<!-- umbriel -->
-<g id="node6" class="node">
-<title>umbriel</title>
-<path fill="#1c2430" stroke="#4dabf7" d="M584.38,-1220C584.38,-1220 551.12,-1220 551.12,-1220 545.12,-1220 539.12,-1214 539.12,-1208 539.12,-1208 539.12,-1196 539.12,-1196 539.12,-1190 545.12,-1184 551.12,-1184 551.12,-1184 584.38,-1184 584.38,-1184 590.38,-1184 596.38,-1190 596.38,-1196 596.38,-1196 596.38,-1208 596.38,-1208 596.38,-1214 590.38,-1220 584.38,-1220"/>
-<text xml:space="preserve" text-anchor="middle" x="567.75" y="-1198.3" font-family="sans-serif" font-size="11.00" fill="#e9ecef">umbriel</text>
-</g>
-<!-- noctalia&#45;&gt;umbriel -->
-<g id="edge16" class="edge">
-<title>noctalia&#45;&gt;umbriel</title>
-<path fill="none" stroke="#7048e8" d="M299.4,-1107.97C324.39,-1122.77 361.74,-1143.44 396.38,-1157 399.56,-1158.25 481.72,-1179.78 530.76,-1192.6"/>
-<polygon fill="#7048e8" stroke="#7048e8" points="530.06,-1194.95 537.45,-1194.35 531.3,-1190.21 530.06,-1194.95"/>
-<text xml:space="preserve" text-anchor="middle" x="442.12" y="-1194.12" font-family="sans-serif" font-size="9.00" fill="#adb5bd">writes settings</text>
-<text xml:space="preserve" text-anchor="middle" x="442.12" y="-1182.87" font-family="sans-serif" font-size="9.00" fill="#adb5bd">+ reads enable</text>
-</g>
 <!-- noctalia&#45;&gt;theming -->
 <g id="edge14" class="edge">
 <title>noctalia&#45;&gt;theming</title>
 <path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M289.57,-1071.62C326.47,-1037.64 410.89,-965.12 495.88,-928.75 563.81,-899.68 782.45,-867.4 871.3,-855.12"/>
 <polygon fill="#868e96" stroke="#868e96" points="871.38,-857.58 877.98,-854.2 870.71,-852.72 871.38,-857.58"/>
 <text xml:space="preserve" text-anchor="middle" x="567.75" y="-931.45" font-family="sans-serif" font-size="9.00" fill="#adb5bd">reads fontFamily/darkTheme</text>
-</g>
-<!-- umbriel&#45;&gt;core -->
-<g id="edge21" class="edge">
-<title>umbriel&#45;&gt;core</title>
-<path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M596.86,-1206.02C609.47,-1209.29 623.38,-1215.23 631.88,-1226 659.9,-1261.54 610.89,-1297.11 644.88,-1327 656.45,-1337.18 772.57,-1337.75 783.62,-1327 794.9,-1316.04 783.95,-1057.73 791.62,-1044 798.92,-1030.96 809.45,-1019.75 821.26,-1010.25"/>
-<polygon fill="#868e96" stroke="#868e96" points="822.66,-1012.27 826.73,-1006.07 819.68,-1008.37 822.66,-1012.27"/>
-<text xml:space="preserve" text-anchor="middle" x="714.25" y="-1337.55" font-family="sans-serif" font-size="9.00" fill="#adb5bd">reads keyboardLayout</text>
-</g>
-<!-- umbriel&#45;&gt;theming -->
-<g id="edge19" class="edge">
-<title>umbriel&#45;&gt;theming</title>
-<path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M596.84,-1206.75C609.14,-1210.18 622.8,-1216.03 631.88,-1226 646.47,-1242.02 627.63,-1259.88 644.88,-1273 657.14,-1282.34 772.61,-1283.79 783.62,-1273 799.34,-1257.6 777.74,-894.07 791.62,-877 810.37,-853.95 844.43,-848.14 871.11,-847.55"/>
-<polygon fill="#868e96" stroke="#868e96" points="870.98,-850 877.97,-847.53 870.97,-845.1 870.98,-850"/>
-<text xml:space="preserve" text-anchor="middle" x="714.25" y="-1283.26" font-family="sans-serif" font-size="9.00" fill="#adb5bd">reads cursorTheme/size</text>
-</g>
-<!-- umbriel&#45;&gt;desktopOutput -->
-<g id="edge20" class="edge">
-<title>umbriel&#45;&gt;desktopOutput</title>
-<path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M596.66,-1205.83C609.38,-1209.07 623.45,-1215.02 631.88,-1226 649.28,-1248.69 623.66,-1334.83 644.88,-1354 667.75,-1374.67 761.39,-1375.36 783.62,-1354 799.66,-1338.59 777.22,-1170.94 791.62,-1154 806.37,-1136.67 829.92,-1129.75 852.1,-1127.51"/>
-<polygon fill="#868e96" stroke="#868e96" points="852.21,-1129.96 859.01,-1126.99 851.84,-1125.08 852.21,-1129.96"/>
-<text xml:space="preserve" text-anchor="middle" x="714.25" y="-1372.46" font-family="sans-serif" font-size="9.00" fill="#adb5bd">reads output</text>
 </g>
 <!-- ai_tools -->
 <g id="node7" class="node">
@@ -705,13 +670,6 @@
 <path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M879.46,-847.51C851.93,-847.05 812.34,-851.4 791.62,-877 773.07,-899.94 804.64,-1387.3 783.62,-1408 772.64,-1418.82 657.92,-1416.22 644.88,-1408 598.61,-1378.85 579.84,-1312.94 572.73,-1275.78"/>
 <polygon fill="#868e96" stroke="#868e96" points="575.14,-1275.38 571.5,-1268.92 570.32,-1276.24 575.14,-1275.38"/>
 <text xml:space="preserve" text-anchor="middle" x="714.25" y="-1417.87" font-family="sans-serif" font-size="9.00" fill="#adb5bd">enable default</text>
-</g>
-<!-- theming&#45;&gt;umbriel -->
-<g id="edge5" class="edge">
-<title>theming&#45;&gt;umbriel</title>
-<path fill="none" stroke="#868e96" stroke-dasharray="5,2" d="M879.48,-847.52C851.97,-847.08 812.38,-851.44 791.62,-877 776.81,-895.24 800.4,-1283.54 783.62,-1300 772.62,-1310.8 656.68,-1309.91 644.88,-1300 619.3,-1278.53 653.15,-1251.74 631.88,-1226 624.98,-1217.66 614.85,-1212.21 604.71,-1208.66"/>
-<polygon fill="#868e96" stroke="#868e96" points="605.5,-1206.33 598.09,-1206.63 604.07,-1211.02 605.5,-1206.33"/>
-<text xml:space="preserve" text-anchor="middle" x="714.25" y="-1310.47" font-family="sans-serif" font-size="9.00" fill="#adb5bd">enable default</text>
 </g>
 <!-- virtualization -->
 <g id="node28" class="node">

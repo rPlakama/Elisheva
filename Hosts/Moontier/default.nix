@@ -69,6 +69,7 @@
     ai-tools.enable = true;
     vundabar.enable = true;
     opencloud.enable = true;
+    pollenDesktop.enable = true;
 
     bots = {
       enable = true;

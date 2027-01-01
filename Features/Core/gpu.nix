@@ -123,6 +123,7 @@ in
       services.xserver.videoDrivers = [ "modesetting" ];
       boot = {
         kernelModules = [ "nouveau" ];
+        kernelParams = [ "nouveau.config=NvGspRm=1" ];
         blacklistedKernelModules = blockedNvModules;
         extraModprobeConfig = concatMapStrings (m: "install ${m} /bin/false\n") blockedNvModules;
       };

@@ -28,9 +28,6 @@
     zapfast.url = "github:crmne/zapfast";
     llm-agents.url = "github:numtide/llm-agents.nix";
     helium-browser.url = "github:schembriaiden/helium-browser-nix-flake";
-    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
-    luciole.url = "git+https://github.com/noctalia-dev/luciole";
-
     llama-cpp.url = "github:ggml-org/llama.cpp";
 
     hjem = {
@@ -38,6 +35,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pollen.url = "github:noctalia-dev/pollen";
+    pollen.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/26.05"; # Latest stable
@@ -76,6 +75,11 @@
 
     nvdriver = {
       url = "github:nvdriver/nvdriver";
+      flake = false;
+    };
+
+    edgeglide = {
+      url = "github:VIKSIT-GARG/edgeglide";
       flake = false;
     };
 

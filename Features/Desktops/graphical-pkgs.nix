@@ -36,13 +36,15 @@ in
   };
 
   config = mkIf featureCall.graphicalPkgs.enable {
+
+    features.preservation.home.directories = [ "OpenCloud" ];
+
     hjem.users.${user} = {
       packages =
         with pkgs;
         [
           inputs.helium-browser.packages.${system}.default
           inputs.musika.packages.${system}.default
-          inputs.vundabar.packages.${system}.desktop
           qbittorrent
           (pkgs.callPackage ../../pkgs/phoenix-discord.nix { })
           telegram-desktop
@@ -53,6 +55,7 @@ in
           kdePackages.okular
           localsend
           pavucontrol
+          opencloud-desktop
         ]
         ++ optionals (config.core.isLaptop.enable) [
           moonlight-qt
